@@ -1,0 +1,10 @@
+{
+  "file": "aisdk-2026-11-12.zip",
+  "provider": "Danish Maritime Authority",
+  "source_url": "https://www.dma.dk/safety-at-sea/navigational-information/ais-data",
+  "size_bytes": 580193856,
+  "sha256": "82048aa3e63cb418838c115fedfcd2b855e7ade0f0ad93b2321c7ee30cb22ceb",
+  "recorded_utc": "2026-12-01T10:40:43+00:00",
+  "license_note": "Check provider terms before redistribution. Raw data is not committed.",
+  "notes": "DMA daily file for the V4 Skagen test period (dk2026b test 8-21 Nov 2026). Downloaded 1 Dec 2026, after the V4 freeze (3ad0019), from http://aisdata.ais.dk (S3 aisdata.ais.dk.s3.eu-central-1.amazonaws.com) with the author's approval; size matches the server listing and unzip -t passes."
+}
