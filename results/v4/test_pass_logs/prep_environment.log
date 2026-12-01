@@ -1,0 +1,4 @@
+west_coast: 837,722 windows; share with values {'meps': 1.0, 'norkyst': 0.9851884037902788}
+oslofjord: 180,266 windows; share with values {'meps': 1.0, 'norkyst': 0.8357094515882085}
+skagen: 686,271 windows; share with values {'meps': 1.0, 'norkyst': 0.9997916275057521}
+wrote results/v4/tables/environment_summary.json

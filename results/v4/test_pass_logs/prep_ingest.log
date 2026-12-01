@@ -1,0 +1,106 @@
+hais_2026-09-19.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-20.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-21.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-22.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-23.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-24.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-25.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-26.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-27.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-28.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-29.snappy.parquet: already ingested (use --force to redo)
+hais_2026-09-30.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-01.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-02.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-03.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-04.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-05.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-06.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-07.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-08.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-09.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-10.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-11.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-12.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-13.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-14.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-15.snappy.parquet: already ingested (use --force to redo)
+hais_2026-10-16.snappy.parquet: 3,647,795 rows in AOIs {'oslofjord': 666298, 'west_coast': 2954956}, 26,541 exact duplicates removed
+hais_2026-10-17.snappy.parquet: 3,328,017 rows in AOIs {'oslofjord': 619426, 'west_coast': 2687542}, 21,049 exact duplicates removed
+hais_2026-10-18.snappy.parquet: 3,261,587 rows in AOIs {'oslofjord': 572396, 'west_coast': 2671839}, 17,352 exact duplicates removed
+hais_2026-10-19.snappy.parquet: 3,573,222 rows in AOIs {'oslofjord': 652908, 'west_coast': 2898683}, 21,631 exact duplicates removed
+hais_2026-10-20.snappy.parquet: 3,569,960 rows in AOIs {'oslofjord': 646685, 'west_coast': 2900184}, 23,091 exact duplicates removed
+hais_2026-10-21.snappy.parquet: 3,629,883 rows in AOIs {'oslofjord': 670420, 'west_coast': 2933687}, 25,776 exact duplicates removed
+hais_2026-10-22.snappy.parquet: 3,591,978 rows in AOIs {'oslofjord': 648080, 'west_coast': 2912946}, 30,952 exact duplicates removed
+hais_2026-10-23.snappy.parquet: 2,891,038 rows in AOIs {'oslofjord': 550328, 'west_coast': 2316422}, 24,288 exact duplicates removed
+hais_2026-10-24.snappy.parquet: 324,032 rows in AOIs {'oslofjord': 63155, 'west_coast': 259080}, 1,797 exact duplicates removed
+hais_2026-10-25.snappy.parquet: 3,356,408 rows in AOIs {'oslofjord': 618688, 'west_coast': 2714754}, 22,966 exact duplicates removed
+hais_2026-10-26.snappy.parquet: 3,520,269 rows in AOIs {'oslofjord': 700695, 'west_coast': 2796858}, 22,716 exact duplicates removed
+hais_2026-10-27.snappy.parquet: 3,489,332 rows in AOIs {'oslofjord': 662717, 'west_coast': 2799503}, 27,112 exact duplicates removed
+hais_2026-10-28.snappy.parquet: 3,670,863 rows in AOIs {'oslofjord': 671014, 'west_coast': 2973466}, 26,383 exact duplicates removed
+hais_2026-10-29.snappy.parquet: 3,614,648 rows in AOIs {'oslofjord': 665711, 'west_coast': 2926448}, 22,489 exact duplicates removed
+aisdk-2026-09-19.zip: already ingested (use --force to redo)
+aisdk-2026-09-20.zip: already ingested (use --force to redo)
+aisdk-2026-09-21.zip: already ingested (use --force to redo)
+aisdk-2026-09-22.zip: already ingested (use --force to redo)
+aisdk-2026-09-23.zip: already ingested (use --force to redo)
+aisdk-2026-09-24.zip: already ingested (use --force to redo)
+aisdk-2026-09-25.zip: already ingested (use --force to redo)
+aisdk-2026-09-26.zip: already ingested (use --force to redo)
+aisdk-2026-09-27.zip: already ingested (use --force to redo)
+aisdk-2026-09-28.zip: already ingested (use --force to redo)
+aisdk-2026-09-29.zip: already ingested (use --force to redo)
+aisdk-2026-09-30.zip: already ingested (use --force to redo)
+aisdk-2026-10-01.zip: already ingested (use --force to redo)
+aisdk-2026-10-02.zip: already ingested (use --force to redo)
+aisdk-2026-10-03.zip: already ingested (use --force to redo)
+aisdk-2026-10-04.zip: already ingested (use --force to redo)
+aisdk-2026-10-05.zip: already ingested (use --force to redo)
+aisdk-2026-10-06.zip: already ingested (use --force to redo)
+aisdk-2026-10-07.zip: already ingested (use --force to redo)
+aisdk-2026-10-08.zip: already ingested (use --force to redo)
+aisdk-2026-10-09.zip: already ingested (use --force to redo)
+aisdk-2026-10-10.zip: already ingested (use --force to redo)
+aisdk-2026-10-11.zip: already ingested (use --force to redo)
+aisdk-2026-10-12.zip: already ingested (use --force to redo)
+aisdk-2026-10-13.zip: already ingested (use --force to redo)
+aisdk-2026-10-14.zip: already ingested (use --force to redo)
+aisdk-2026-10-15.zip: already ingested (use --force to redo)
+aisdk-2026-10-16.zip: already ingested (use --force to redo)
+aisdk-2026-10-17.zip: already ingested (use --force to redo)
+aisdk-2026-10-18.zip: already ingested (use --force to redo)
+aisdk-2026-10-19.zip: already ingested (use --force to redo)
+aisdk-2026-10-20.zip: already ingested (use --force to redo)
+aisdk-2026-10-21.zip: already ingested (use --force to redo)
+aisdk-2026-10-22.zip: already ingested (use --force to redo)
+aisdk-2026-10-23.zip: already ingested (use --force to redo)
+aisdk-2026-10-24.zip: already ingested (use --force to redo)
+aisdk-2026-10-25.zip: already ingested (use --force to redo)
+aisdk-2026-10-26.zip: already ingested (use --force to redo)
+aisdk-2026-10-27.zip: already ingested (use --force to redo)
+aisdk-2026-10-28.zip: already ingested (use --force to redo)
+aisdk-2026-10-29.zip: already ingested (use --force to redo)
+aisdk-2026-10-30.zip: already ingested (use --force to redo)
+aisdk-2026-10-31.zip: already ingested (use --force to redo)
+aisdk-2026-11-01.zip: already ingested (use --force to redo)
+aisdk-2026-11-02.zip: already ingested (use --force to redo)
+aisdk-2026-11-03.zip: already ingested (use --force to redo)
+aisdk-2026-11-04.zip: already ingested (use --force to redo)
+aisdk-2026-11-05.zip: already ingested (use --force to redo)
+aisdk-2026-11-06.zip: already ingested (use --force to redo)
+aisdk-2026-11-07.zip: already ingested (use --force to redo)
+aisdk-2026-11-08.zip: 2,292,408 rows in AOIs {'skagen': 1310608}, 981,800 exact duplicates removed
+aisdk-2026-11-09.zip: 2,520,460 rows in AOIs {'skagen': 1398536}, 1,121,924 exact duplicates removed
+aisdk-2026-11-10.zip: 2,371,777 rows in AOIs {'skagen': 1312369}, 1,059,408 exact duplicates removed
+aisdk-2026-11-11.zip: 2,487,813 rows in AOIs {'skagen': 1367310}, 1,120,503 exact duplicates removed
+aisdk-2026-11-12.zip: 2,476,274 rows in AOIs {'skagen': 1394563}, 1,081,711 exact duplicates removed
+aisdk-2026-11-13.zip: 2,282,419 rows in AOIs {'skagen': 1377971}, 904,448 exact duplicates removed
+aisdk-2026-11-14.zip: 2,543,680 rows in AOIs {'skagen': 1428500}, 1,115,180 exact duplicates removed
+aisdk-2026-11-15.zip: 2,641,795 rows in AOIs {'skagen': 1486192}, 1,155,603 exact duplicates removed
+aisdk-2026-11-16.zip: 2,479,980 rows in AOIs {'skagen': 1392567}, 1,087,413 exact duplicates removed
+aisdk-2026-11-17.zip: 2,266,300 rows in AOIs {'skagen': 1294062}, 972,238 exact duplicates removed
+aisdk-2026-11-18.zip: 2,200,311 rows in AOIs {'skagen': 1308408}, 891,903 exact duplicates removed
+aisdk-2026-11-19.zip: 2,257,387 rows in AOIs {'skagen': 1345552}, 911,835 exact duplicates removed
+aisdk-2026-11-20.zip: 2,228,665 rows in AOIs {'skagen': 1303792}, 924,873 exact duplicates removed
+aisdk-2026-11-21.zip: 2,172,037 rows in AOIs {'skagen': 1283970}, 888,067 exact duplicates removed
+wrote results/v4/tables/ingest_log.json

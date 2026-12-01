@@ -499,6 +499,146 @@
       "skagen": 1281825
     }
   },
+  "aisdk-2026-11-08.zip": {
+    "source": "aisdk-2026-11-08.zip",
+    "interim": "aisdk-2026-11-08.parquet",
+    "rows_in_aoi": 2292408,
+    "exact_duplicates_removed": 981800,
+    "rows_written": 1310608,
+    "rows_written_by_region": {
+      "skagen": 1310608
+    }
+  },
+  "aisdk-2026-11-09.zip": {
+    "source": "aisdk-2026-11-09.zip",
+    "interim": "aisdk-2026-11-09.parquet",
+    "rows_in_aoi": 2520460,
+    "exact_duplicates_removed": 1121924,
+    "rows_written": 1398536,
+    "rows_written_by_region": {
+      "skagen": 1398536
+    }
+  },
+  "aisdk-2026-11-10.zip": {
+    "source": "aisdk-2026-11-10.zip",
+    "interim": "aisdk-2026-11-10.parquet",
+    "rows_in_aoi": 2371777,
+    "exact_duplicates_removed": 1059408,
+    "rows_written": 1312369,
+    "rows_written_by_region": {
+      "skagen": 1312369
+    }
+  },
+  "aisdk-2026-11-11.zip": {
+    "source": "aisdk-2026-11-11.zip",
+    "interim": "aisdk-2026-11-11.parquet",
+    "rows_in_aoi": 2487813,
+    "exact_duplicates_removed": 1120503,
+    "rows_written": 1367310,
+    "rows_written_by_region": {
+      "skagen": 1367310
+    }
+  },
+  "aisdk-2026-11-12.zip": {
+    "source": "aisdk-2026-11-12.zip",
+    "interim": "aisdk-2026-11-12.parquet",
+    "rows_in_aoi": 2476274,
+    "exact_duplicates_removed": 1081711,
+    "rows_written": 1394563,
+    "rows_written_by_region": {
+      "skagen": 1394563
+    }
+  },
+  "aisdk-2026-11-13.zip": {
+    "source": "aisdk-2026-11-13.zip",
+    "interim": "aisdk-2026-11-13.parquet",
+    "rows_in_aoi": 2282419,
+    "exact_duplicates_removed": 904448,
+    "rows_written": 1377971,
+    "rows_written_by_region": {
+      "skagen": 1377971
+    }
+  },
+  "aisdk-2026-11-14.zip": {
+    "source": "aisdk-2026-11-14.zip",
+    "interim": "aisdk-2026-11-14.parquet",
+    "rows_in_aoi": 2543680,
+    "exact_duplicates_removed": 1115180,
+    "rows_written": 1428500,
+    "rows_written_by_region": {
+      "skagen": 1428500
+    }
+  },
+  "aisdk-2026-11-15.zip": {
+    "source": "aisdk-2026-11-15.zip",
+    "interim": "aisdk-2026-11-15.parquet",
+    "rows_in_aoi": 2641795,
+    "exact_duplicates_removed": 1155603,
+    "rows_written": 1486192,
+    "rows_written_by_region": {
+      "skagen": 1486192
+    }
+  },
+  "aisdk-2026-11-16.zip": {
+    "source": "aisdk-2026-11-16.zip",
+    "interim": "aisdk-2026-11-16.parquet",
+    "rows_in_aoi": 2479980,
+    "exact_duplicates_removed": 1087413,
+    "rows_written": 1392567,
+    "rows_written_by_region": {
+      "skagen": 1392567
+    }
+  },
+  "aisdk-2026-11-17.zip": {
+    "source": "aisdk-2026-11-17.zip",
+    "interim": "aisdk-2026-11-17.parquet",
+    "rows_in_aoi": 2266300,
+    "exact_duplicates_removed": 972238,
+    "rows_written": 1294062,
+    "rows_written_by_region": {
+      "skagen": 1294062
+    }
+  },
+  "aisdk-2026-11-18.zip": {
+    "source": "aisdk-2026-11-18.zip",
+    "interim": "aisdk-2026-11-18.parquet",
+    "rows_in_aoi": 2200311,
+    "exact_duplicates_removed": 891903,
+    "rows_written": 1308408,
+    "rows_written_by_region": {
+      "skagen": 1308408
+    }
+  },
+  "aisdk-2026-11-19.zip": {
+    "source": "aisdk-2026-11-19.zip",
+    "interim": "aisdk-2026-11-19.parquet",
+    "rows_in_aoi": 2257387,
+    "exact_duplicates_removed": 911835,
+    "rows_written": 1345552,
+    "rows_written_by_region": {
+      "skagen": 1345552
+    }
+  },
+  "aisdk-2026-11-20.zip": {
+    "source": "aisdk-2026-11-20.zip",
+    "interim": "aisdk-2026-11-20.parquet",
+    "rows_in_aoi": 2228665,
+    "exact_duplicates_removed": 924873,
+    "rows_written": 1303792,
+    "rows_written_by_region": {
+      "skagen": 1303792
+    }
+  },
+  "aisdk-2026-11-21.zip": {
+    "source": "aisdk-2026-11-21.zip",
+    "interim": "aisdk-2026-11-21.parquet",
+    "rows_in_aoi": 2172037,
+    "exact_duplicates_removed": 888067,
+    "rows_written": 1283970,
+    "rows_written_by_region": {
+      "skagen": 1283970
+    }
+  },
   "hais_2026-09-19.snappy.parquet": {
     "source": "hais_2026-09-19.snappy.parquet",
     "interim": "hais_2026-09-19.parquet",
@@ -794,6 +934,160 @@
     "rows_written_by_region": {
       "oslofjord": 679253,
       "west_coast": 2925739
+    }
+  },
+  "hais_2026-10-16.snappy.parquet": {
+    "source": "hais_2026-10-16.snappy.parquet",
+    "interim": "hais_2026-10-16.parquet",
+    "rows_in_aoi": 3647795,
+    "exact_duplicates_removed": 26541,
+    "rows_written": 3621254,
+    "rows_written_by_region": {
+      "oslofjord": 666298,
+      "west_coast": 2954956
+    }
+  },
+  "hais_2026-10-17.snappy.parquet": {
+    "source": "hais_2026-10-17.snappy.parquet",
+    "interim": "hais_2026-10-17.parquet",
+    "rows_in_aoi": 3328017,
+    "exact_duplicates_removed": 21049,
+    "rows_written": 3306968,
+    "rows_written_by_region": {
+      "oslofjord": 619426,
+      "west_coast": 2687542
+    }
+  },
+  "hais_2026-10-18.snappy.parquet": {
+    "source": "hais_2026-10-18.snappy.parquet",
+    "interim": "hais_2026-10-18.parquet",
+    "rows_in_aoi": 3261587,
+    "exact_duplicates_removed": 17352,
+    "rows_written": 3244235,
+    "rows_written_by_region": {
+      "oslofjord": 572396,
+      "west_coast": 2671839
+    }
+  },
+  "hais_2026-10-19.snappy.parquet": {
+    "source": "hais_2026-10-19.snappy.parquet",
+    "interim": "hais_2026-10-19.parquet",
+    "rows_in_aoi": 3573222,
+    "exact_duplicates_removed": 21631,
+    "rows_written": 3551591,
+    "rows_written_by_region": {
+      "oslofjord": 652908,
+      "west_coast": 2898683
+    }
+  },
+  "hais_2026-10-20.snappy.parquet": {
+    "source": "hais_2026-10-20.snappy.parquet",
+    "interim": "hais_2026-10-20.parquet",
+    "rows_in_aoi": 3569960,
+    "exact_duplicates_removed": 23091,
+    "rows_written": 3546869,
+    "rows_written_by_region": {
+      "oslofjord": 646685,
+      "west_coast": 2900184
+    }
+  },
+  "hais_2026-10-21.snappy.parquet": {
+    "source": "hais_2026-10-21.snappy.parquet",
+    "interim": "hais_2026-10-21.parquet",
+    "rows_in_aoi": 3629883,
+    "exact_duplicates_removed": 25776,
+    "rows_written": 3604107,
+    "rows_written_by_region": {
+      "oslofjord": 670420,
+      "west_coast": 2933687
+    }
+  },
+  "hais_2026-10-22.snappy.parquet": {
+    "source": "hais_2026-10-22.snappy.parquet",
+    "interim": "hais_2026-10-22.parquet",
+    "rows_in_aoi": 3591978,
+    "exact_duplicates_removed": 30952,
+    "rows_written": 3561026,
+    "rows_written_by_region": {
+      "oslofjord": 648080,
+      "west_coast": 2912946
+    }
+  },
+  "hais_2026-10-23.snappy.parquet": {
+    "source": "hais_2026-10-23.snappy.parquet",
+    "interim": "hais_2026-10-23.parquet",
+    "rows_in_aoi": 2891038,
+    "exact_duplicates_removed": 24288,
+    "rows_written": 2866750,
+    "rows_written_by_region": {
+      "oslofjord": 550328,
+      "west_coast": 2316422
+    }
+  },
+  "hais_2026-10-24.snappy.parquet": {
+    "source": "hais_2026-10-24.snappy.parquet",
+    "interim": "hais_2026-10-24.parquet",
+    "rows_in_aoi": 324032,
+    "exact_duplicates_removed": 1797,
+    "rows_written": 322235,
+    "rows_written_by_region": {
+      "oslofjord": 63155,
+      "west_coast": 259080
+    }
+  },
+  "hais_2026-10-25.snappy.parquet": {
+    "source": "hais_2026-10-25.snappy.parquet",
+    "interim": "hais_2026-10-25.parquet",
+    "rows_in_aoi": 3356408,
+    "exact_duplicates_removed": 22966,
+    "rows_written": 3333442,
+    "rows_written_by_region": {
+      "oslofjord": 618688,
+      "west_coast": 2714754
+    }
+  },
+  "hais_2026-10-26.snappy.parquet": {
+    "source": "hais_2026-10-26.snappy.parquet",
+    "interim": "hais_2026-10-26.parquet",
+    "rows_in_aoi": 3520269,
+    "exact_duplicates_removed": 22716,
+    "rows_written": 3497553,
+    "rows_written_by_region": {
+      "oslofjord": 700695,
+      "west_coast": 2796858
+    }
+  },
+  "hais_2026-10-27.snappy.parquet": {
+    "source": "hais_2026-10-27.snappy.parquet",
+    "interim": "hais_2026-10-27.parquet",
+    "rows_in_aoi": 3489332,
+    "exact_duplicates_removed": 27112,
+    "rows_written": 3462220,
+    "rows_written_by_region": {
+      "oslofjord": 662717,
+      "west_coast": 2799503
+    }
+  },
+  "hais_2026-10-28.snappy.parquet": {
+    "source": "hais_2026-10-28.snappy.parquet",
+    "interim": "hais_2026-10-28.parquet",
+    "rows_in_aoi": 3670863,
+    "exact_duplicates_removed": 26383,
+    "rows_written": 3644480,
+    "rows_written_by_region": {
+      "oslofjord": 671014,
+      "west_coast": 2973466
+    }
+  },
+  "hais_2026-10-29.snappy.parquet": {
+    "source": "hais_2026-10-29.snappy.parquet",
+    "interim": "hais_2026-10-29.parquet",
+    "rows_in_aoi": 3614648,
+    "exact_duplicates_removed": 22489,
+    "rows_written": 3592159,
+    "rows_written_by_region": {
+      "oslofjord": 665711,
+      "west_coast": 2926448
     }
   }
 }

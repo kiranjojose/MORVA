@@ -1,0 +1,252 @@
+{
+  "split": "test",
+  "target": "transfer_test_skagen_localcal",
+  "region": "skagen",
+  "feature_set": "A_motion",
+  "calibration": "local transfer_calib",
+  "git": "49b1dc1",
+  "config": {
+    "uncertainty": {
+      "quantiles": [
+        0.05,
+        0.1,
+        0.9,
+        0.95
+      ],
+      "interval_levels": [
+        0.8,
+        0.9
+      ],
+      "calibration": "home_calib"
+    },
+    "gbm_seed": 0,
+    "knots_min": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      45,
+      60
+    ]
+  },
+  "windows": {
+    "train": 376524,
+    "calibration": 48503,
+    "evaluated": 148973,
+    "evaluated_vessels": 1333
+  },
+  "features": [
+    "sog",
+    "sog_mean",
+    "sog_std",
+    "dsog_2",
+    "turn_2",
+    "dsog_5",
+    "turn_5",
+    "dsog_10",
+    "turn_10",
+    "dsog_19",
+    "turn_19",
+    "cog_jitter",
+    "fd_speed_ratio",
+    "along_m2",
+    "cross_m2",
+    "along_m5",
+    "cross_m5",
+    "along_m10",
+    "cross_m10",
+    "along_m19",
+    "cross_m19"
+  ],
+  "n_iter": {
+    "0_along_0.05": 300,
+    "0_along_0.1": 300,
+    "0_along_0.9": 300,
+    "0_along_0.95": 300,
+    "0_cross_0.05": 300,
+    "0_cross_0.1": 300,
+    "0_cross_0.9": 300,
+    "0_cross_0.95": 300,
+    "1_along_0.05": 300,
+    "1_along_0.1": 300,
+    "1_along_0.9": 300,
+    "1_along_0.95": 300,
+    "1_cross_0.05": 300,
+    "1_cross_0.1": 300,
+    "1_cross_0.9": 300,
+    "1_cross_0.95": 300,
+    "2_along_0.05": 300,
+    "2_along_0.1": 300,
+    "2_along_0.9": 300,
+    "2_along_0.95": 300,
+    "2_cross_0.05": 300,
+    "2_cross_0.1": 300,
+    "2_cross_0.9": 300,
+    "2_cross_0.95": 300,
+    "3_along_0.05": 300,
+    "3_along_0.1": 300,
+    "3_along_0.9": 300,
+    "3_along_0.95": 300,
+    "3_cross_0.05": 300,
+    "3_cross_0.1": 300,
+    "3_cross_0.9": 300,
+    "3_cross_0.95": 300,
+    "4_along_0.05": 300,
+    "4_along_0.1": 300,
+    "4_along_0.9": 300,
+    "4_along_0.95": 300,
+    "4_cross_0.05": 300,
+    "4_cross_0.1": 300,
+    "4_cross_0.9": 300,
+    "4_cross_0.95": 300,
+    "5_along_0.05": 300,
+    "5_along_0.1": 300,
+    "5_along_0.9": 300,
+    "5_along_0.95": 300,
+    "5_cross_0.05": 300,
+    "5_cross_0.1": 300,
+    "5_cross_0.9": 300,
+    "5_cross_0.95": 300,
+    "6_along_0.05": 300,
+    "6_along_0.1": 300,
+    "6_along_0.9": 300,
+    "6_along_0.95": 300,
+    "6_cross_0.05": 300,
+    "6_cross_0.1": 300,
+    "6_cross_0.9": 300,
+    "6_cross_0.95": 300
+  },
+  "intervals": {
+    "0.8": {
+      "5": {
+        "coverage": 0.7835580944197942,
+        "ci95_lo": 0.7741704580864882,
+        "ci95_hi": 0.7921121615335671,
+        "uncalibrated_coverage": 0.7188483819215562,
+        "offset_m": 5.6848050213195656,
+        "half_width_along_m": 90.70838958459048,
+        "half_width_cross_m": 108.55502800645154
+      },
+      "10": {
+        "coverage": 0.7899015257798393,
+        "ci95_lo": 0.777644000035637,
+        "ci95_hi": 0.8014460574832679,
+        "uncalibrated_coverage": 0.7266014646949447,
+        "offset_m": 21.04069962074383,
+        "half_width_along_m": 311.65441528014253,
+        "half_width_cross_m": 344.27571662725785
+      },
+      "15": {
+        "coverage": 0.793069885146973,
+        "ci95_lo": 0.779633672745621,
+        "ci95_hi": 0.8062721324441168,
+        "uncalibrated_coverage": 0.7117329985970612,
+        "offset_m": 58.11243201281947,
+        "half_width_along_m": 648.0425245342503,
+        "half_width_cross_m": 685.2289771124398
+      },
+      "20": {
+        "coverage": 0.7935599068287542,
+        "ci95_lo": 0.7800702978871492,
+        "ci95_hi": 0.8075962218913081,
+        "uncalibrated_coverage": 0.7097192108637136,
+        "offset_m": 103.52881430213137,
+        "half_width_along_m": 1067.8368956724921,
+        "half_width_cross_m": 1113.6350361678024
+      },
+      "30": {
+        "coverage": 0.7869681083149296,
+        "ci95_lo": 0.7725395402606473,
+        "ci95_hi": 0.8016393126089146,
+        "uncalibrated_coverage": 0.6947634806307184,
+        "offset_m": 202.6143502427215,
+        "half_width_along_m": 2114.8950302833628,
+        "half_width_cross_m": 2140.375001113183
+      },
+      "45": {
+        "coverage": 0.786182731098924,
+        "ci95_lo": 0.7691077258474852,
+        "ci95_hi": 0.8009623987703326,
+        "uncalibrated_coverage": 0.6625630147744893,
+        "offset_m": 493.04593683686653,
+        "half_width_along_m": 4065.270070975198,
+        "half_width_cross_m": 3971.3550842577993
+      },
+      "60": {
+        "coverage": 0.7876662213958234,
+        "ci95_lo": 0.7697609718397429,
+        "ci95_hi": 0.8028997336492854,
+        "uncalibrated_coverage": 0.6356319601538534,
+        "offset_m": 958.7468731941481,
+        "half_width_along_m": 6144.947848716962,
+        "half_width_cross_m": 6003.894356599493
+      }
+    },
+    "0.9": {
+      "5": {
+        "coverage": 0.898666201257946,
+        "ci95_lo": 0.8919483245613339,
+        "ci95_hi": 0.9051199621881776,
+        "uncalibrated_coverage": 0.8618608741181288,
+        "offset_m": 11.35789058182587,
+        "half_width_along_m": 142.60132606077013,
+        "half_width_cross_m": 183.28620677624542
+      },
+      "10": {
+        "coverage": 0.900780678377961,
+        "ci95_lo": 0.8924741462536226,
+        "ci95_hi": 0.9089989910717667,
+        "uncalibrated_coverage": 0.8604780732078967,
+        "offset_m": 46.46577162066046,
+        "half_width_along_m": 499.50470689452686,
+        "half_width_cross_m": 587.9126796228073
+      },
+      "15": {
+        "coverage": 0.8987400401415021,
+        "ci95_lo": 0.8892018637870385,
+        "ci95_hi": 0.9079434071379847,
+        "uncalibrated_coverage": 0.8499795264913776,
+        "offset_m": 103.75785942655443,
+        "half_width_along_m": 1009.9952346154322,
+        "half_width_cross_m": 1147.9958194763428
+      },
+      "20": {
+        "coverage": 0.8963100696099293,
+        "ci95_lo": 0.8863655719111461,
+        "ci95_hi": 0.9061378295524086,
+        "uncalibrated_coverage": 0.8437770602726669,
+        "offset_m": 171.55905777377438,
+        "half_width_along_m": 1623.7784604585818,
+        "half_width_cross_m": 1812.9598480490072
+      },
+      "30": {
+        "coverage": 0.8926248380579032,
+        "ci95_lo": 0.8815764298589601,
+        "ci95_hi": 0.9031703246884276,
+        "uncalibrated_coverage": 0.8309760829143537,
+        "offset_m": 328.0024093643219,
+        "half_width_along_m": 3122.679335945196,
+        "half_width_cross_m": 3318.0414529583054
+      },
+      "45": {
+        "coverage": 0.8895437428258812,
+        "ci95_lo": 0.8757822288460997,
+        "ci95_hi": 0.9012832474579997,
+        "uncalibrated_coverage": 0.8128251428111134,
+        "offset_m": 655.4096652051066,
+        "half_width_along_m": 5729.37110542733,
+        "half_width_cross_m": 5763.4995580977575
+      },
+      "60": {
+        "coverage": 0.8882146429218718,
+        "ci95_lo": 0.8725747530168507,
+        "ci95_hi": 0.9007162588048885,
+        "uncalibrated_coverage": 0.7936941593443108,
+        "offset_m": 1107.7468196224654,
+        "half_width_along_m": 8369.665925576091,
+        "half_width_cross_m": 8313.177029932422
+      }
+    }
+  }
+}

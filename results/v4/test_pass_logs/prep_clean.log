@@ -1,0 +1,4 @@
+west_coast: 12693 segments from 1515 vessels; flags {'flag_invalid_pos': 0, 'flag_bad_mmsi': 48694, 'flag_duplicate': 218645, 'flag_sog_high': 6934, 'flag_speed_spike': 1378}
+oslofjord: 4581 segments from 416 vessels; flags {'flag_invalid_pos': 0, 'flag_bad_mmsi': 0, 'flag_duplicate': 53268, 'flag_sog_high': 1025, 'flag_speed_spike': 91}
+skagen: 11388 segments from 3535 vessels; flags {'flag_invalid_pos': 0, 'flag_bad_mmsi': 99300, 'flag_duplicate': 293257, 'flag_sog_high': 16689, 'flag_speed_spike': 1466}
+wrote results/v4/tables/quality_report.json

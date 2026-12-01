@@ -1,0 +1,39 @@
+wrote results/v4/tables/split_summary.json
+{
+  "calib": {
+    "windows": 89514,
+    "vessels": 604
+  },
+  "excluded": {
+    "windows": 2649,
+    "vessels": 212
+  },
+  "test": {
+    "windows": 270125,
+    "vessels": 946
+  },
+  "train": {
+    "windows": 376524,
+    "vessels": 1069
+  },
+  "transfer_calib": {
+    "windows": 69199,
+    "vessels": 739
+  },
+  "transfer_context": {
+    "windows": 510667,
+    "vessels": 2812
+  },
+  "transfer_test": {
+    "windows": 205828,
+    "vessels": 1511
+  },
+  "transfer_val": {
+    "windows": 80843,
+    "vessels": 874
+  },
+  "val": {
+    "windows": 101559,
+    "vessels": 655
+  }
+}

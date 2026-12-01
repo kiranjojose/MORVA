@@ -1,30 +1,30 @@
 {
-  "rows": 77831166,
-  "vessels": 1378,
+  "rows": 114577534,
+  "vessels": 1548,
   "t_min_utc": "2026-09-19 00:00:02+00:00",
-  "t_max_utc": "2026-10-15 23:59:59+00:00",
+  "t_max_utc": "2026-10-29 23:59:59+00:00",
   "null_fraction_after_sentinels": {
-    "sog": 0.0008,
-    "cog": 0.0937,
-    "heading": 0.1897,
+    "sog": 0.0012,
+    "cog": 0.0969,
+    "heading": 0.1892,
     "ship_type": 1.0,
     "length": 1.0,
     "width": 1.0,
     "draught": 1.0
   },
   "sentinel_counts_raw": {
-    "sog_102.3": 59916,
-    "heading_511": 14765334,
-    "cog_360": 7291668
+    "sog_102.3": 139161,
+    "heading_511": 21680559,
+    "cog_360": 11098857
   },
   "flags": {
     "flag_invalid_pos": 0,
-    "flag_bad_mmsi": 28228,
-    "flag_duplicate": 151174,
-    "flag_sog_high": 5743,
-    "flag_speed_spike": 896
+    "flag_bad_mmsi": 48694,
+    "flag_duplicate": 218645,
+    "flag_sog_high": 6934,
+    "flag_speed_spike": 1378
   },
-  "rows_passing_hard_flags": 77650877,
+  "rows_passing_hard_flags": 114308869,
   "report_interval_s_quantiles": {
     "p10": 3.0,
     "p50": 10.0,
@@ -35,38 +35,38 @@
     "gap_s": 1200,
     "min_points": 20,
     "min_duration_s": 1800,
-    "segments": 7825,
-    "vessels_with_segments": 1349,
-    "rows_in_segments": 77492917
+    "segments": 12693,
+    "vessels_with_segments": 1515,
+    "rows_in_segments": 114067098
   },
   "transfer_regions": {
     "oslofjord": {
-      "rows": 18262330,
-      "vessels": 370,
+      "rows": 26670851,
+      "vessels": 425,
       "t_min_utc": "2026-09-19 00:00:18+00:00",
-      "t_max_utc": "2026-10-15 23:59:59+00:00",
+      "t_max_utc": "2026-10-29 23:59:59+00:00",
       "null_fraction_after_sentinels": {
         "sog": 0.0,
-        "cog": 0.109,
-        "heading": 0.1881,
+        "cog": 0.1043,
+        "heading": 0.1842,
         "ship_type": 1.0,
         "length": 1.0,
         "width": 1.0,
         "draught": 1.0
       },
       "sentinel_counts_raw": {
-        "sog_102.3": 405,
-        "heading_511": 3434981,
-        "cog_360": 1991000
+        "sog_102.3": 912,
+        "heading_511": 4911735,
+        "cog_360": 2780632
       },
       "flags": {
         "flag_invalid_pos": 0,
         "flag_bad_mmsi": 0,
-        "flag_duplicate": 35562,
-        "flag_sog_high": 474,
-        "flag_speed_spike": 29
+        "flag_duplicate": 53268,
+        "flag_sog_high": 1025,
+        "flag_speed_spike": 91
       },
-      "rows_passing_hard_flags": 18226739,
+      "rows_passing_hard_flags": 26617492,
       "report_interval_s_quantiles": {
         "p10": 3.0,
         "p50": 10.0,
@@ -77,38 +77,38 @@
         "gap_s": 1200,
         "min_points": 20,
         "min_duration_s": 1800,
-        "segments": 3019,
-        "vessels_with_segments": 364,
-        "rows_in_segments": 18204339
+        "segments": 4581,
+        "vessels_with_segments": 416,
+        "rows_in_segments": 26578628
       }
     },
     "skagen": {
-      "rows": 67880069,
-      "vessels": 3148,
+      "rows": 86884469,
+      "vessels": 3594,
       "t_min_utc": "2026-09-19 00:00:00+00:00",
-      "t_max_utc": "2026-11-07 23:59:58+00:00",
+      "t_max_utc": "2026-11-21 23:59:58+00:00",
       "null_fraction_after_sentinels": {
-        "sog": 0.0048,
-        "cog": 0.0708,
-        "heading": 0.1562,
+        "sog": 0.0055,
+        "cog": 0.0712,
+        "heading": 0.1535,
         "ship_type": 0.0,
-        "length": 0.0469,
-        "width": 0.047,
-        "draught": 0.325
+        "length": 0.0473,
+        "width": 0.0474,
+        "draught": 0.3232
       },
       "sentinel_counts_raw": {
-        "sog_102.3": 12364,
-        "heading_511": 7,
+        "sog_102.3": 14355,
+        "heading_511": 9,
         "cog_360": 0
       },
       "flags": {
         "flag_invalid_pos": 0,
-        "flag_bad_mmsi": 84009,
-        "flag_duplicate": 217434,
-        "flag_sog_high": 14322,
-        "flag_speed_spike": 1246
+        "flag_bad_mmsi": 99300,
+        "flag_duplicate": 293257,
+        "flag_sog_high": 16689,
+        "flag_speed_spike": 1466
       },
-      "rows_passing_hard_flags": 67577583,
+      "rows_passing_hard_flags": 86490716,
       "report_interval_s_quantiles": {
         "p10": 4.0,
         "p50": 10.0,
@@ -119,9 +119,9 @@
         "gap_s": 1200,
         "min_points": 20,
         "min_duration_s": 1800,
-        "segments": 9028,
-        "vessels_with_segments": 3096,
-        "rows_in_segments": 67541113
+        "segments": 11388,
+        "vessels_with_segments": 3535,
+        "rows_in_segments": 86445444
       }
     }
   }

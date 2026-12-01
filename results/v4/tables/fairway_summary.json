@@ -42,17 +42,24 @@
       "by_split": [
         {
           "split": "calib",
-          "windows": 89511,
-          "with_flow": 87888,
-          "median_abs_offset_m": 89.58973614156274,
-          "median_abs_hdg_deg": 5.151215338212921
+          "windows": 89514,
+          "with_flow": 87891,
+          "median_abs_offset_m": 89.58982409841647,
+          "median_abs_hdg_deg": 5.150702968145026
         },
         {
           "split": "excluded",
-          "windows": 492,
-          "with_flow": 477,
-          "median_abs_offset_m": 114.02325954047635,
-          "median_abs_hdg_deg": 4.830403657396161
+          "windows": 739,
+          "with_flow": 717,
+          "median_abs_offset_m": 112.08499974851148,
+          "median_abs_hdg_deg": 4.511638723727742
+        },
+        {
+          "split": "test",
+          "windows": 270125,
+          "with_flow": 264034,
+          "median_abs_offset_m": 87.54653184369126,
+          "median_abs_hdg_deg": 5.181143248601472
         },
         {
           "split": "train",
@@ -81,16 +88,16 @@
       "by_split": [
         {
           "split": "excluded",
-          "windows": 107,
-          "with_flow": 107,
-          "median_abs_offset_m": 56.04602454726551,
-          "median_abs_hdg_deg": 4.733410346701589
+          "windows": 137,
+          "with_flow": 131,
+          "median_abs_offset_m": 67.15662874200599,
+          "median_abs_hdg_deg": 5.75542775513361
         },
         {
           "split": "transfer_calib",
           "windows": 20696,
           "with_flow": 20149,
-          "median_abs_offset_m": 80.081276012643,
+          "median_abs_offset_m": 80.08393717038427,
           "median_abs_hdg_deg": 6.777626492017305
         },
         {
@@ -99,6 +106,13 @@
           "with_flow": 79449,
           "median_abs_offset_m": 79.1172099580116,
           "median_abs_hdg_deg": 6.482705624720879
+        },
+        {
+          "split": "transfer_test",
+          "windows": 56855,
+          "with_flow": 55336,
+          "median_abs_offset_m": 77.8845490430541,
+          "median_abs_hdg_deg": 6.893232176149866
         },
         {
           "split": "transfer_val",
@@ -120,17 +134,17 @@
       "by_split": [
         {
           "split": "excluded",
-          "windows": 1189,
-          "with_flow": 1185,
-          "median_abs_offset_m": 108.8954581066621,
-          "median_abs_hdg_deg": 4.94402391608844
+          "windows": 1773,
+          "with_flow": 1749,
+          "median_abs_offset_m": 108.82754544154061,
+          "median_abs_hdg_deg": 4.659258063377365
         },
         {
           "split": "transfer_calib",
-          "windows": 48496,
-          "with_flow": 47988,
-          "median_abs_offset_m": 111.20265632988051,
-          "median_abs_hdg_deg": 5.679846090243288
+          "windows": 48503,
+          "with_flow": 47995,
+          "median_abs_offset_m": 111.2043705426988,
+          "median_abs_hdg_deg": 5.680081387524183
         },
         {
           "split": "transfer_context",
@@ -138,6 +152,13 @@
           "with_flow": 427049,
           "median_abs_offset_m": 109.44707621474869,
           "median_abs_hdg_deg": 4.954289484616169
+        },
+        {
+          "split": "transfer_test",
+          "windows": 148973,
+          "with_flow": 146824,
+          "median_abs_offset_m": 111.99210989864844,
+          "median_abs_hdg_deg": 5.598000662160928
         },
         {
           "split": "transfer_val",

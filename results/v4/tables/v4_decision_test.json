@@ -1,0 +1,305 @@
+{
+  "split": "test",
+  "runs": {
+    "gbm_oslofjord": "20261201T191031Z_gbm_transfer_test_oslofjord",
+    "gbm_skagen": "20261201T192151Z_gbm_transfer_test_skagen",
+    "intervals_home": "20261201T192821Z_intervals_E_fairway_test",
+    "intervals_oslofjord": "20261201T192821Z_intervals_E_fairway_transfer_test_oslofjord_localcal",
+    "intervals_skagen": "20261201T192821Z_intervals_E_fairway_transfer_test_skagen_localcal",
+    "deviation_home": "20261201T195632Z_deviation_E_fairway_test",
+    "gbm_home": "20261201T162739Z_gbm_test"
+  },
+  "hypotheses": {
+    "V4-H1": {
+      "outcome": "supported",
+      "checks": [
+        {
+          "check": "oslofjord: E_fairway - A_motion at 20 min, 95% CI upper < 0",
+          "mean": -310.2095013759203,
+          "ci95_lo": -393.9032515806173,
+          "ci95_hi": -232.74913499449198,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: E_fairway - A_motion at 60 min, 95% CI upper < 0",
+          "mean": -951.2619554751632,
+          "ci95_lo": -1225.8321392750695,
+          "ci95_hi": -723.0695099849992,
+          "pass": true
+        },
+        {
+          "check": "skagen: E_fairway - A_motion at 20 min, 95% CI upper < 0",
+          "mean": -111.57711724453245,
+          "ci95_lo": -137.49434526958615,
+          "ci95_hi": -90.69380468364508,
+          "pass": true
+        },
+        {
+          "check": "skagen: E_fairway - A_motion at 60 min, 95% CI upper < 0",
+          "mean": -693.9799763522796,
+          "ci95_lo": -815.3069922603422,
+          "ci95_hi": -596.5276461017805,
+          "pass": true
+        }
+      ]
+    },
+    "V4-H2": {
+      "outcome": "supported",
+      "checks": [
+        {
+          "check": "oslofjord: C_location - A_motion at 20 min, 95% CI lower > 0",
+          "mean": 574.4085259413492,
+          "ci95_lo": 454.50785535127096,
+          "ci95_hi": 726.2479316721552,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: C_location - A_motion at 60 min, 95% CI lower > 0",
+          "mean": 1058.484829489272,
+          "ci95_lo": 704.6268604334589,
+          "ci95_hi": 1484.3010114199296,
+          "pass": true
+        },
+        {
+          "check": "skagen: C_location - A_motion at 20 min, 95% CI lower > 0",
+          "mean": 1702.5231711165618,
+          "ci95_lo": 1534.0803975424399,
+          "ci95_hi": 1902.7615133830313,
+          "pass": true
+        },
+        {
+          "check": "skagen: C_location - A_motion at 60 min, 95% CI lower > 0",
+          "mean": 5219.861553584771,
+          "ci95_lo": 4668.664466196168,
+          "ci95_hi": 5864.094628476578,
+          "pass": true
+        }
+      ]
+    },
+    "V4-H3": {
+      "outcome": "supported",
+      "checks": [
+        {
+          "check": "home: 80% box at 20 min within \u00b13 points",
+          "coverage": 0.8038944932901434,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "home: 80% box at 60 min within \u00b13 points",
+          "coverage": 0.8005034706154558,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "home: 90% box at 20 min within \u00b13 points",
+          "coverage": 0.9012605275335492,
+          "nominal": 0.9,
+          "pass": true
+        },
+        {
+          "check": "home: 90% box at 60 min within \u00b13 points",
+          "coverage": 0.8986024988431282,
+          "nominal": 0.9,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: 80% box at 20 min within \u00b13 points",
+          "coverage": 0.7993668103069211,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: 80% box at 60 min within \u00b13 points",
+          "coverage": 0.7960425644182569,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: 90% box at 20 min within \u00b13 points",
+          "coverage": 0.8996394336469967,
+          "nominal": 0.9,
+          "pass": true
+        },
+        {
+          "check": "oslofjord: 90% box at 60 min within \u00b13 points",
+          "coverage": 0.8929381760619118,
+          "nominal": 0.9,
+          "pass": true
+        },
+        {
+          "check": "skagen: 80% box at 20 min within \u00b13 points",
+          "coverage": 0.7968356682083331,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "skagen: 80% box at 60 min within \u00b13 points",
+          "coverage": 0.7851087109744719,
+          "nominal": 0.8,
+          "pass": true
+        },
+        {
+          "check": "skagen: 90% box at 20 min within \u00b13 points",
+          "coverage": 0.8960482772045941,
+          "nominal": 0.9,
+          "pass": true
+        },
+        {
+          "check": "skagen: 90% box at 60 min within \u00b13 points",
+          "coverage": 0.8873755646996435,
+          "nominal": 0.9,
+          "pass": true
+        }
+      ]
+    },
+    "V4-H4": {
+      "outcome": "supported",
+      "checks": [
+        {
+          "check": "turn_30: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.20792213979445995,
+          "ci95_lo": 0.1762247813945484,
+          "ci95_hi": 0.23795229642054744,
+          "pass": true
+        },
+        {
+          "check": "turn_30: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.22631282146017054,
+          "ci95_lo": 0.20081919429231554,
+          "ci95_hi": 0.25082969085555834,
+          "pass": true
+        },
+        {
+          "check": "turn_30: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.20756725748898894,
+          "ci95_lo": 0.16971963408281954,
+          "ci95_hi": 0.2431861379004069,
+          "pass": true
+        },
+        {
+          "check": "turn_60: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.31245685506217735,
+          "ci95_lo": 0.27623942985278666,
+          "ci95_hi": 0.34722380347208825,
+          "pass": true
+        },
+        {
+          "check": "turn_60: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.33409495289302,
+          "ci95_lo": 0.3036954948798385,
+          "ci95_hi": 0.3626060199612331,
+          "pass": true
+        },
+        {
+          "check": "turn_60: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.3116547238237839,
+          "ci95_lo": 0.26873468126820466,
+          "ci95_hi": 0.3509975294404386,
+          "pass": true
+        },
+        {
+          "check": "turn_90: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.34911182195603346,
+          "ci95_lo": 0.3096636515699381,
+          "ci95_hi": 0.38595571660899886,
+          "pass": true
+        },
+        {
+          "check": "turn_90: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.36501346608200214,
+          "ci95_lo": 0.3334938558352636,
+          "ci95_hi": 0.3951607879484915,
+          "pass": true
+        },
+        {
+          "check": "turn_90: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.3471137859622172,
+          "ci95_lo": 0.30328680742472286,
+          "ci95_hi": 0.38812494229837335,
+          "pass": true
+        },
+        {
+          "check": "stop: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.342777415873448,
+          "ci95_lo": 0.3048266050362031,
+          "ci95_hi": 0.37640628079620514,
+          "pass": true
+        },
+        {
+          "check": "stop: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.36372033329768305,
+          "ci95_lo": 0.3368673732486223,
+          "ci95_hi": 0.3893508044560051,
+          "pass": true
+        },
+        {
+          "check": "stop: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.31260755850696637,
+          "ci95_lo": 0.2669902093671337,
+          "ci95_hi": 0.3530158118315227,
+          "pass": true
+        },
+        {
+          "check": "slow_50pct: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.25878212171004655,
+          "ci95_lo": 0.22921992333820274,
+          "ci95_hi": 0.28587509197462524,
+          "pass": true
+        },
+        {
+          "check": "slow_50pct: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.24786341406500667,
+          "ci95_lo": 0.22277843582970108,
+          "ci95_hi": 0.27237007507692296,
+          "pass": true
+        },
+        {
+          "check": "slow_50pct: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.24551049576571934,
+          "ci95_lo": 0.20756337165148955,
+          "ci95_hi": 0.2790785866789294,
+          "pass": true
+        },
+        {
+          "check": "fast_150pct: model \u2212 cv_distance detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.26270041127456223,
+          "ci95_lo": 0.23085004619280602,
+          "ci95_hi": 0.29152599694047066,
+          "pass": true
+        },
+        {
+          "check": "fast_150pct: model \u2212 turn detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.2790833341435669,
+          "ci95_lo": 0.25335632673022174,
+          "ci95_hi": 0.3049651183575961,
+          "pass": true
+        },
+        {
+          "check": "fast_150pct: model \u2212 speed detection at 20 min, 95% CI lower > 0",
+          "rate_gap": 0.2713196760362077,
+          "ci95_lo": 0.2309229994806174,
+          "ci95_hi": 0.3075240766816446,
+          "pass": true
+        },
+        {
+          "check": "control: model false alarms at 20 min within 4%\u20136%",
+          "rate": 0.0483320531642862,
+          "pass": true
+        }
+      ]
+    },
+    "V4-H5": {
+      "outcome": "supported",
+      "checks": [
+        {
+          "check": "home: H_wind_current \u2212 E_fairway at 60 min, 95% CI inside \u00b1150 m",
+          "mean": 4.830713762705071,
+          "ci95_lo": -12.979215098413606,
+          "ci95_hi": 22.042550117781854,
+          "pass": true
+        }
+      ]
+    }
+  }
+}

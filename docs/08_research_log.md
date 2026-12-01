@@ -374,3 +374,34 @@ All with `--confirm-test`. Run folders `results/v2/runs/20261021T2*`; tables in 
 
 ## 2026-12-01 (Tue), V4 Skagen test files downloaded
 - DMA files for the Skagen test period (8–21 Nov 2026, 14 files, 8.09 GB) downloaded on 1 Dec with the author's approval, after the V4 freeze (`3ad0019`); every size matches the server listing and `unzip -t` passes; manifests written. Download only, at the author's request: nothing has been ingested, no window has been built and no command has been run on the test split. All 28 V4 test files (Norway 16–29 Oct, Skagen 8–21 Nov) are now on disk. Free disk space after the download: 29 GB.
+
+## 2026-12-01 (Tue), V4 data rebuild and the single V4 test pass
+- Run with the author's approval at commit `49b1dc1` (code and configuration unchanged since the freeze `3ad0019`; later commits only add manifests and log entries). Manifests for all 28 test files had been written on delivery, so preparation started at `ingest`. Console output, the runner script and the timeline are in `results/v4/test_pass_logs/`.
+- Rebuild (all exit 0, times UTC): `ingest` 15:01–15:05, `clean` 15:05–15:42, `windows` 15:42–15:55, `fairway` 15:55–15:57, `environment` 15:57–16:13.
+- Window counts before → after: west_coast train 376,524 → 376,524, val 101,559 → 101,559, calib 89,511 → 89,514 (+3); Oslofjord transfer_val 21,329, transfer_calib 20,696 and transfer_context 81,386 unchanged; Skagen transfer_val 59,514 and transfer_context 429,281 unchanged, transfer_calib 48,496 → 48,503 (+7). The +3 and +7 are calibration windows at the 15/16 Oct and 7/8 Nov boundaries whose segments now continue into the test days, as anticipated in the protocol. New: home test 270,125, Oslofjord transfer_test 56,855, Skagen transfer_test 148,973 windows. Excluded windows: 492 → 739, 107 → 137, 1,189 → 1,773.
+- Test pass, 13 commands run once in the frozen order, each with `--confirm-test`, all exit 0, no rerun:
+
+| # | Command | Start–end (UTC) | Run directory |
+|---|---|---|---|
+| 1 | baselines test | 16:13:54–16:14:15 | `20261201T161405Z_baselines_test` |
+| 2 | baselines transfer_test oslofjord | 16:14:15–16:14:26 | `20261201T161425Z_baselines_transfer_test_oslofjord` |
+| 3 | baselines transfer_test skagen | 16:14:26–16:14:41 | `20261201T161436Z_baselines_transfer_test_skagen` |
+| 4 | gbm test | 16:14:41–16:27:40 | `20261201T162739Z_gbm_test` |
+| 5 | gbm transfer_test oslofjord | 16:27:40–19:10:31 | `20261201T191031Z_gbm_transfer_test_oslofjord` |
+| 6 | gbm transfer_test skagen | 19:10:31–19:21:52 | `20261201T192151Z_gbm_transfer_test_skagen` |
+| 7 | intervals E_fairway --sweep | 19:21:52–19:29:46 | `20261201T192821Z_intervals_E_fairway_*` (5 runs) |
+| 8 | intervals A_motion --sweep | 19:29:46–19:36:27 | `20261201T193519Z_intervals_A_motion_*` (5 runs) |
+| 9 | intervals H_wind_current --sweep | 19:36:27–19:47:17 | `20261201T194550Z_intervals_H_wind_current_*` (5 runs) |
+| 10 | deviation test | 19:47:17–19:56:32 | `20261201T195632Z_deviation_E_fairway_test` |
+| 11 | deviation transfer_test oslofjord | 19:56:32–20:04:46 | `20261201T200445Z_deviation_E_fairway_transfer_test_oslofjord` |
+| 12 | deviation transfer_test skagen | 20:04:46–20:12:27 | `20261201T201227Z_deviation_E_fairway_transfer_test_skagen` |
+| 13 | `v4_decide.py --split test` | 20:12:27–20:12:27 | `results/v4/tables/v4_decision_test.md` |
+
+- Command 5 took 2 h 43 min against about 11 min on validation because the computer slept during the run; the process was suspended, not restarted, and completed normally (one run directory). A keep-awake assertion was held for the rest of the pass.
+- **V4 test decision: V4-H1, V4-H2, V4-H3, V4-H4 and V4-H5 all supported.**
+  - H1, E − A: Oslofjord −310 m (−394 to −233) at 20 min, −951 m (−1,226 to −723) at 60 min; Skagen −112 m (−137 to −91), −694 m (−815 to −597).
+  - H2, C − A: Oslofjord +574 m (+455 to +726), +1,058 m (+705 to +1,484); Skagen +1,703 m (+1,534 to +1,903), +5,220 m (+4,669 to +5,864).
+  - H3, E coverage (80% box 20/60 min, 90% box 20/60 min): home 80.4, 80.1, 90.1, 89.9%; Oslofjord (local calibration) 79.9, 79.6, 90.0, 89.3%; Skagen (local calibration) 79.7, 78.5, 89.6, 88.7%.
+  - H4: all 18 model − rule detection gaps at 20 min have 95% CI lower bounds above 0 (smallest gap +20.8 points, turn_30 against cv_distance and speed); control false alarms 4.8%.
+  - H5, H − E at 60 min, home: +5 m (−13 to +22), inside ±150 m.
+- Per-sample files of commands 1, 4 and 6 are 79, 94 and 52 MB (GitHub warns above 50 MB, refuses above 100 MB); all test `per_sample.parquet` files are kept on disk and not committed pending the author's decision. All further analyses of V4 test data are post-freeze and exploratory.
