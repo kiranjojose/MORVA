@@ -1,8 +1,8 @@
-# When does geographic context transfer? A controlled AIS study of vessel trajectory prediction in Danish and US waters
+# When does geographic context transfer? A controlled AIS study of vessel trajectory prediction and deviation screening in Danish, US and Norwegian waters
 
-**Kiran Jose Puthussery · Preliminary research summary · 1 November 2026 · MORVA V1–V3**
+**Kiran Jose Puthussery · Preliminary research summary · 1 December 2026 · MORVA V1–V4**
 
-*Earlier versions of this summary, covering V1 and V1–V2, are in the repository history.*
+*Earlier versions of this summary, covering V1, V1–V2 and V1–V3, are in the repository history.*
 
 ## Motivation and research question
 
@@ -21,17 +21,20 @@ V1 and V2 was:
 > unseen vessels and unseen waters?
 
 V3 broadened this question to a 60-minute horizon and added a second issue: whether prediction boxes, calibrated where
-the model was trained, remain calibrated in new waters.
+the model was trained, remain calibrated in new waters. V4 moved the training area to Norway and asked two further
+questions: whether those calibrated boxes can serve as a screen for unusual behaviour, and whether wind and surface
+current add information beyond motion and fairway context.
 
 This question was motivated partly by my naval-architecture background. Vessel type and dimensions are physically
 related to manoeuvrability, while waterway geometry constrains where a manoeuvre can lead. At the same time, these
 variables can act as shortcuts: dimensions may identify a frequently observed vessel, and raw coordinates may encode a
 memorised route. I therefore treated generalisation as part of the research question rather than as an afterthought.
 
-The study has three stages. V1 tested raw context and found that raw coordinates help locally but fail in held-out
+The study has four stages. V1 tested raw context and found that raw coordinates help locally but fail in held-out
 areas. V2 asked whether a different representation of geography, describing a vessel's relation to the local traffic
 flow, would transfer to independent waterways. V3 tested that representation in two US waterways at the longer
-horizon, together with its prediction boxes.
+horizon, together with its prediction boxes. V4 repeated the transfer test with a model trained in Norwegian waters,
+and used the calibrated boxes to screen for deviations and to test environmental context.
 
 AIS trajectory-prediction research now spans classical machine learning, recurrent networks, graph models and
 transformers, but reviews continue to identify data quality, heterogeneous evaluation and incomplete contextual
@@ -77,6 +80,18 @@ window now has 20 minutes of history and 60 minutes of future. The V3 test set c
 DMA's: the median in-region reporting interval is about 80 seconds rather than 10, so the 180-second gap rule keeps the
 better-covered part of the US traffic.
 
+For V4, I used historical AIS from the Norwegian Coastal Administration (Kystverket), ordered by area and date, keeping
+only Class A reports from shore stations. The model is trained on a new home area on the Norwegian west coast, from
+Karmsund to Fedje and Mongstad (59.0–61.2° N, 4.4–6.0° E), which I fixed from a one-day traffic count before any model
+was run; its moving traffic matched the Danish home area on the same day. Transfer is tested in the Oslofjord, an
+independent Norwegian waterway, and again at Skagen. The Norwegian regions follow the V3 calendar dates in 2026. Skagen's October days were already spent, so it is evaluated on new November days
+(validation 30 October–3 November, calibration 4–7 November, test 8–21 November), with its earlier days used only to
+build its flow map. Wind comes from MET Norway's MEPS weather model and surface current from its NorKyst v3 ocean
+model. The Norwegian files contain no ship type or dimensions, so V4 has no vessel-attribute models. The V4 test set
+contains 270,125 home windows, 56,855 in the Oslofjord and 148,973 at Skagen. Ground-station data for most of 23–24
+October are missing from the Norwegian archive; a second order returned the same rows, so I used the days as delivered
+and recorded this as a deviation.
+
 The main metrics are average displacement error (ADE) and final displacement error at 20 minutes (FDE@20), calculated
 as geodesic distances in metres; V3 reports errors at 20 and 60 minutes. Model differences are paired on identical
 samples. I estimate 95% confidence intervals by resampling whole vessels rather than individual windows, because
@@ -121,6 +136,17 @@ forecast position. Split-conformal calibration then widens or narrows every box 
 so that the stated share of calibration windows falls inside it [4]. I compared two versions: boxes calibrated on the
 home area, and boxes calibrated on four days of the evaluated region's own data. Calibration changes only the box size,
 never the model.
+
+V4 adds two feature sets: **G** (E plus wind) and **H** (G plus surface current), each described at the forecast
+origin relative to the vessel's course. Wind for each hour is taken from a forecast issued before that hour.
+
+V4 also turns the calibrated box into a deviation score. No labelled anomalies exist, so I injected simple deviations
+into the observed future of real test tracks, ten minutes after the forecast starts: turns of 15–90°, a stop, speed
+changes of ±25% and ±50%, and position jumps of 200–1,000 m as examples of data faults. The history is never changed.
+The model's score is how far the true track lies outside E's 80% box. It is compared with three simple rules: distance
+from the constant-velocity forecast, course change and speed change. Every score, the model's and the rules', is turned
+into a conformal p-value against the same score on unchanged calibration windows [5], so all detectors are compared at
+the same false-alarm rate. I fixed the deviation sizes and timing before looking at any V4 validation result.
 
 For interpretation, each sample is assigned to one of five manoeuvring regimes using only the final 10 minutes of its
 observed history: low-speed, steady transit, turning, speed-changing or combined turning and speed-changing. I repeated
@@ -254,33 +280,90 @@ forecast.
 *Post-test figure drawn from the saved outputs of the single V3 test pass; it adds no analysis and does not affect the
 frozen decisions.*
 
+## V4 results: Norwegian training, deviation screening and environmental context
+
+I froze five hypotheses on 10 November, before ordering or downloading any V4 test data. V4-H1 and V4-H2 repeat the
+transfer tests: E better than A, and C worse than A, in the Oslofjord and at Skagen at 20 and 60 minutes. V4-H3
+requires E's boxes, calibrated where they are evaluated, to cover within 3 points of nominal in all three regions
+(12 checks). V4-H4 requires the deviation score to detect each of six deviations (turns of 30°, 60° and 90°, a stop,
+half speed and 1.5 times speed) more often than each of the three rules at 20 minutes (18 checks), while flagging
+between 4% and 6% of unchanged windows. V4-H5 is an equivalence hypothesis: that wind and current change E's 60-minute
+error at home by less than 150 m. I chose that margin after seeing the validation results and record this alongside the
+hypothesis. The test pass ran once on 1 December, after the last Skagen test day was published.
+
+**Table 4. Mean error at 20 / 60 minutes (m) on the V4 test period (Norway 16–29 October, Skagen 8–21 November).**
+Models trained on the Norwegian west coast only.
+
+| Model | West coast (home) | Oslofjord | Skagen |
+|---|---:|---:|---:|
+| Constant velocity | 2,807 / 11,677 | 2,341 / 9,606 | 872 / 4,793 |
+| A: motion only | 1,642 / 5,525 | 1,752 / 5,184 | 878 / 4,567 |
+| C: + raw location | 1,281 / 4,032 | 2,326 / 6,243 | 2,580 / 9,787 |
+| E: + fairway context | 1,278 / 4,515 | **1,441 / 4,233** | **766 / 3,873** |
+| H: E + wind + current | 1,288 / 4,519 | 1,443 / 4,239 | 767 / 3,896 |
+
+All five hypotheses were supported. Trained in another country, the model showed the same pattern as in V2 and V3.
+Fairway context reduced error compared with motion-only by 310 m and 951 m in the Oslofjord (20 and 60 minutes) and by
+112 m and 694 m at Skagen, all with 95% confidence intervals below zero and within 40 m of the validation result at 60
+minutes. Raw coordinates were again the most accurate at home over 60 minutes, but worse than motion-only in both new
+waterways; at Skagen they were worse even than constant velocity. At Skagen a motion-only model trained in Norway did
+no better than constant velocity, while fairway context still helped.
+
+Local calibration again made the boxes honest: 78.5–80.4% for 80% boxes and 88.7–90.1% for 90% boxes, at home and in
+both new waterways. Boxes calibrated at home were too narrow in the Oslofjord, where an 80% box contained the true position only 68–70%
+of the time, and at Skagen at 60 minutes (76%).
+
+At home, the deviation score flagged 26–40% of injected turns of 30° or more, stops and ±50% speed changes at the
+20-minute horizon, while the rules stayed close to 5%. The score flagged 4.8% of unchanged test windows. One
+possible explanation is that routine manoeuvres can produce large changes in course or speed, whereas a forecast
+conditioned on local traffic can account for some of those changes. The experiment did not isolate that mechanism.
+The smallest of the 18 paired detection-rate gaps was 20.8 percentage points. Two results limit this. A simple speed rule caught large
+position jumps better than the model (70% against 52% for 1,000 m jumps), so a basic data-quality check is still
+needed alongside it. And screening transferred unevenly: with local calibration it detected 56–63% of large turns and
+stops at Skagen but only 13–15% in the Oslofjord, for reasons I have not established.
+
+Wind and current at the forecast origin made no practical difference: at home, H − E at 60 minutes was +5 m (95% CI
+−13 to +22), about 0.1% of the error and well inside the margin. This shows only that this representation adds
+nothing here; it does not show that wind or current are unimportant for vessel motion.
+
+![V4 test: paired differences, box coverage and deviation detection](../results/v4/figures/v4_summary_test_print.png)
+
+*Post-test figure drawn from the saved outputs of the single V4 test pass; it adds no analysis and does not affect the
+frozen decisions.*
+
 ## Interpretation, limitations and next direction
 
-Together, the three stages suggest that the difficult part of vessel prediction is not simply detecting a manoeuvre.
+Together, the four stages suggest that the difficult part of vessel prediction is not simply detecting a manoeuvre.
 It is identifying how that manoeuvre relates to the waterway and when it will end. Absolute coordinates provide this
 information within a familiar region but attach it to places. Describing the same information relative to the local
-traffic flow kept its value in two independently evaluated Danish waterways and, at a 60-minute horizon, in a US
-waterway with a different AIS source. How geography is represented, not merely whether it is present, determines
-whether it transfers. V3 adds a second lesson: a model's accuracy can transfer while its uncertainty does not. Boxes
-need a few days of local calibration before they can be trusted in new waters, and that step is cheap because it does
-not touch the model.
+traffic flow kept its value in two independently evaluated Danish waterways, at a 60-minute horizon in a US waterway
+with a different AIS source, and when the model was trained in Norway instead of Denmark. How geography is represented, not merely whether it is present, determines
+whether it transfers. V3 showed that point accuracy and prediction-box coverage can transfer differently. Four days
+of local calibration brought marginal coverage close to nominal in the evaluated regions without refitting the
+forecast model. In V4, the calibrated forecast-box score detected the six selected synthetic manoeuvres
+more often than each of the three rules at 20 minutes on the Norwegian west coast. Detection varied across
+waterways, and performance on real anomalies remains untested.
 
-These findings are limited to autumn traffic over six consecutive weeks and to Class A transmitters. The Danish and US
+These findings are limited to autumn traffic, from September to November, and to Class A transmitters. The Danish and US
 regions are observed in different years and with sources of different resolution, so the cross-country comparison
 mixes geography with data differences. Houston shows that transfer can fail without an obvious cause. Fairway context
 and local calibration both depend on historical traffic, so neither applies to waters without AIS history; the flow
 map averages diverging branches near junctions and says little about low-speed harbour behaviour. Coverage is
 aggregate rather than per ship type or location, and calibrated boxes are wide at 60 minutes. The learned comparison
-uses one gradient-boosting model family and, in V3, one seed. AIS does not expose rudder commands, propulsion state,
-pilot instructions, route plans, weather, currents or all traffic interactions. This work evaluates statistical
+uses one gradient-boosting model family and, in V3 and V4, one seed. The deviation results rest on simple injected
+manoeuvres, not real incidents, and no real case has yet been reviewed by maritime experts. Norwegian AIS here has no
+ship type or size, and wind and current were tested only at the forecast origin. AIS itself does not expose rudder
+commands, propulsion state, pilot instructions, route plans or all traffic interactions, and it carries no weather or
+current information; V4 takes these from model data. This work evaluates statistical
 trajectory forecasting, not navigational intent or a safety-certified function, and displacement accuracy is not
 operational safety performance.
 
-The next questions are how surrounding vessels change a forecast (planned V4); how to represent route choice at
+The next questions are how surrounding vessels change a forecast (planned V5); how to represent route choice at
 junctions, where one box should become several plausible futures; whether chart-based context (coastline, bathymetry,
 ports and anchorages) can replace traffic history where it is sparse; why Houston does not benefit; and how long local
-calibration stays valid across seasons. If forecasts are later used to flag unusual behaviour (planned V5), that will
-require a separate evaluation, because an unusual trajectory is not automatically unsafe, illegal or erroneous.
+calibration stays valid across seasons. For deviation screening, the next step is to test it on real flagged cases
+reviewed by experts, to separate data faults from behaviour, and to understand why it was weak in the Oslofjord. A
+flagged trajectory is unusual, not automatically unsafe, illegal or erroneous.
 
 ## References
 
@@ -292,8 +375,13 @@ require a separate evaluation, because an unusual trajectory is not automaticall
    learning and deep learning methods,” *Transportation Research Part E*, 175, 103152, 2023.
 4. Y. Romano, E. Patterson and E. J. Candès, “Conformalized quantile regression,” *Advances in Neural Information
    Processing Systems*, 32, 2019.
+5. R. Laxhammar and G. Falkman, “Inductive conformal anomaly detection for sequential detection of anomalous
+   sub-trajectories,” *Annals of Mathematics and Artificial Intelligence*, 74(1–2), 67–94, 2015.
+   [doi:10.1007/s10472-013-9381-7](https://doi.org/10.1007/s10472-013-9381-7).
 
 **Reproducibility and provenance.** Code and documentation: <https://github.com/kiranjojose/morva>. The repository records the data manifests and checksums, experiment configuration,
-quality reports, run summaries, the three hypothesis freezes and the V2 pre-test amendments, and every test command.
-Raw DMA and Marine Cadastre files are not redistributed. All three test periods are now spent; any subsequent model
-development is treated as post hoc and returns to validation or new data.
+quality reports, run summaries, the four hypothesis freezes and the V2 pre-test amendments, and every test command.
+Raw DMA, Marine Cadastre and Kystverket files are not redistributed; Norwegian AIS contains data under the Norwegian
+licence for Open Government data (NLOD) made available by Kystverket, and wind and current data are from MET Norway.
+All four test periods are now spent; any subsequent model development is treated as post hoc and returns to
+validation or new data.

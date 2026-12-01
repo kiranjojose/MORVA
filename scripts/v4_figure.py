@@ -6,6 +6,9 @@ coverage of model E's 80% and 90% boxes, and detection at 20 minutes for the V4-
 recomputes nothing.
 
     uv run python scripts/v4_figure.py results/v4 results/v4/figures/v4_summary_test.png
+    uv run python scripts/v4_figure.py results/v4 results/v4/figures/v4_summary_test_print.png --size 7.5 6.8
+
+The second form draws the same figure on a smaller canvas, so its text stays legible at A4 page width.
 """
 
 import argparse
@@ -48,7 +51,7 @@ def style(ax, title: str, xlabel: str, grid_axis: str = "x") -> None:
         ax.spines[side].set_visible(False)
 
 
-def paired_panel(ax, results: Path, contrast: str, title: str, xlabel: str) -> None:
+def paired_panel(ax, results: Path, contrast: str, title: str, xlabel: str, labels: bool = True) -> None:
     y = np.arange(len(REGIONS))[::-1].astype(float)
     for (_, r), yi in zip(REGIONS, y, strict=True):
         paired = run(results, "gbm_test" if r is None else f"gbm_transfer_test_{r}")["paired"][contrast]
@@ -57,20 +60,23 @@ def paired_panel(ax, results: Path, contrast: str, title: str, xlabel: str) -> N
             ax.errorbar(mean, yi + dy, xerr=err, fmt="o", ms=4, color=colour, ecolor=colour, elinewidth=1.2,
                         capsize=2)
     ax.axvline(0, color=MUTED, lw=1)
-    ax.set_yticks(y, [name for name, _ in REGIONS], fontsize=9)
+    ax.set_yticks(y, [name for name, _ in REGIONS] if labels else [], fontsize=9)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5))
     style(ax, title, xlabel)
 
 
-def figure(results: Path, out: Path) -> Path:
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7.2), gridspec_kw={"height_ratios": [1, 1.25]})
+def figure(results: Path, out: Path, size: tuple[float, float] = (11, 7.2)) -> Path:
+    compact = size[0] < 9
+    fig, axes = plt.subplots(2, 2, figsize=size, gridspec_kw={"height_ratios": [1, 1.25]})
 
+    sep = "\n" if compact else "; "
     paired_panel(axes[0, 0], results, "E_fairway - A_motion", "A. Fairway context vs motion only",
-                 "E − A mean error (m), 95% CI; left of 0 = E better")
+                 f"E − A mean error (m), 95% CI{sep}left of 0 = E better")
     axes[0, 0].plot([], [], "o", color=LIGHT, label="20 min")
     axes[0, 0].plot([], [], "o", color=BASE, label="60 min")
     axes[0, 0].legend(fontsize=8, frameon=False, loc="lower left")
     paired_panel(axes[0, 1], results, "C_location - A_motion", "B. Raw location vs motion only",
-                 "C − A mean error (m), 95% CI; right of 0 = C worse")
+                 f"C − A mean error (m), 95% CI{sep}right of 0 = C worse", labels=not compact)
 
     ax = axes[1, 0]
     y = np.arange(len(REGIONS))[::-1].astype(float)
@@ -92,7 +98,7 @@ def figure(results: Path, out: Path) -> Path:
     ax.set_xlim(0.6, 1.0)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_yticks(y, [name for name, _ in REGIONS], fontsize=9)
-    style(ax, "C. Coverage of E's boxes at 60 min", "Share inside box (○ 80% box, □ 90% box); band = nominal ± 3")
+    style(ax, "C. Coverage of E's boxes at 60 min", f"Share inside box (○ 80% box, □ 90% box){sep}band = nominal ± 3")
     ax.plot([], [], "o", color=ACCENT, label="home calibration")
     ax.plot([], [], "o", color=BASE, label="calibrated where evaluated")
     ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.88))
@@ -108,14 +114,18 @@ def figure(results: Path, out: Path) -> Path:
     ax.axhline(0.05, color=ACCENT, lw=1, ls="--")
     ax.text(-0.45, 0.058, "α = 5%", fontsize=7, color=ACCENT, ha="left")
     ax.set_ylim(0, 0.5)
-    ax.set_xticks(x, [label for _, label in SCENARIOS], fontsize=8, rotation=20)
+    ax.set_xticks(x, [label for _, label in SCENARIOS], fontsize=8, rotation=35 if compact else 20,
+                  ha="right" if compact else "center", rotation_mode="anchor")
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    style(ax, "D. Injected deviations detected at 20 min (home)", "", grid_axis="y")
+    style(ax, "D. Detected at 20 min (home)" if compact else
+          "D. Injected deviations detected at 20 min (home)", "", grid_axis="y")
     ax.set_ylabel("Detected (p ≤ 0.05)", fontsize=8, color=MUTED)
     ax.legend(fontsize=7, frameon=False, loc="upper left", ncol=2)
 
-    fig.suptitle("V4 locked test: models trained on the Norwegian west coast only "
-                 "(Norway 16–29 Oct, Skagen 8–21 Nov 2026)", fontsize=11, x=0.01, ha="left", color=INK)
+    title = ("V4 locked test: trained on the Norwegian west coast only\n(Norway 16–29 Oct, Skagen 8–21 Nov 2026)"
+             if compact else "V4 locked test: models trained on the Norwegian west coast only "
+             "(Norway 16–29 Oct, Skagen 8–21 Nov 2026)")
+    fig.suptitle(title, fontsize=11, x=0.01, ha="left", color=INK)
     fig.tight_layout()
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=200)
@@ -127,8 +137,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("results", type=Path)
     ap.add_argument("out", type=Path)
+    ap.add_argument("--size", type=float, nargs=2, default=(11, 7.2), metavar=("WIDTH", "HEIGHT"),
+                    help="figure size in inches")
     args = ap.parse_args(argv)
-    print("wrote", figure(args.results, args.out))
+    print("wrote", figure(args.results, args.out, tuple(args.size)))
 
 
 if __name__ == "__main__":
