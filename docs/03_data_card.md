@@ -239,3 +239,52 @@ vessel-minutes, of which 230 vessels and 47,830 vessel-minutes south of 60° N (
 The reader (`morva.ingestion.kystverket`) keeps shore-station Class A reports by default. Satellite reports are
 excluded because they are sparse here (median interval 47 s for moving vessels) and their timing differs from the
 shore network; this can be changed with `keep_data_sources`.
+
+## V4 build (2026-11-06 onwards) and test access
+
+The counts in this section describe the final V4 build, made once on 1 Dec 2026 after the freeze with every map,
+validation, calibration and test day present, as specified in the frozen data-preparation step. Norway: 41 HAIS days,
+19 Sep–29 Oct 2026; Skagen: 64 DMA days, 19 Sep–21 Nov 2026.
+
+| Field | Value |
+|---|---|
+| Norwegian source | Kystverket HAIS, three orders for the `west_coast` and Oslofjord boxes: main (19 Sep–15 Oct, ordered 5 Nov), test (16–29 Oct, ordered 10 Nov after the freeze) and a re-order of 23–24 Oct (10 Nov). Shore-station (`G`) Class A reports only |
+| Danish source (Skagen) | Danish Maritime Authority daily ZIP files, 19 Sep–21 Nov 2026 |
+| Environmental sources | MET Norway MEPS 10 m wind (deterministic 2.5 km runs, issued 3–8 h before the valid hour) and NorKyst v3 hourly surface-current analysis (800 m), cached per region and day |
+| Population | Class A mobile transmitters. HAIS withholds fishing vessels under 15 m and leisure craft under 45 m. No ship type, dimensions or draught in the Norwegian files |
+| Test-data access | The V4 hypotheses and commands were frozen on 10 Nov 2026 (`3ad0019`, pushed) before any test-period file was ordered or downloaded. The Norwegian test order was placed and delivered on 10 Nov; the 14 Skagen test files (8–21 Nov) were downloaded on 1 Dec, after DMA published them. Every file was checked (HAIS: rows, time span, areas and receiver type per hour; DMA: provider byte size and archive integrity test) and manifested. Nothing was ingested until all 28 test files were present |
+| Terms | HAIS: NLOD 2.0, Kystverket must be credited. MEPS: NLOD / CC BY 4.0, credit MET Norway. NorKyst v3: CC BY 4.0 |
+
+**Norwegian test-period gap.** Ground-station data are missing from 23 Oct 19:00 UTC to 24 Oct 15:55 UTC and after
+24 Oct 19:48 UTC: 24 Oct has 327,661 shore-station rows in four hours, against 2.9–3.7 million on other days.
+Satellite rows, which the pipeline discards, continue as normal. A re-order of 23–24 Oct returned identical rows, so
+the gap is in the HAIS archive, not the export. The days are used as delivered; tracks end at the gap and the period
+yields fewer test windows. This is recorded as a deviation from the data-preparation check (research log, 10 Nov).
+
+| Region | Rows | Passing hard flags | Segments | Vessels with segments | Median / 90th-percentile reporting interval |
+|---|---:|---:|---:|---:|---|
+| West coast (home) | 114,577,534 | 114,308,869 | 12,693 | 1,515 | 10 s / 19 s |
+| Oslofjord | 26,670,851 | 26,617,492 | 4,581 | 416 | 10 s / 11 s |
+| Skagen | 86,884,469 | 86,490,716 | 11,388 | 3,535 | 10 s / 12 s |
+
+Prediction windows (vessels in brackets), final V4 build:
+
+| Region | Map / training period | Validation | Calibration | Test |
+|---|---:|---:|---:|---:|
+| West coast (home) | 376,524 (1,069), used for training | 101,559 (655) | 89,514 (604) | 270,125 (946) |
+| Oslofjord | 81,386 (269), map only | 21,329 (140) | 20,696 (139) | 56,855 (224) |
+| Skagen | 429,281 (2,660), map only | 59,514 (748) | 48,503 (607) | 148,973 (1,333) |
+
+Dates: Norway 19 Sep–6 Oct / 7–11 Oct / 12–15 Oct / 16–29 Oct; Skagen 19 Sep–29 Oct / 30 Oct–3 Nov / 4–7 Nov /
+8–21 Nov 2026. 700 of the 946 home test vessels also appear in training; so do 146 of the 1,511 distinct vessels in
+the two transfer test sets.
+
+Compared with the validation build, every training, validation and transfer-context window is unchanged. Calibration
+gained windows only at the boundary with the test days (home 89,511 → 89,514, Skagen 48,496 → 48,503); Oslofjord
+calibration is unchanged. This boundary effect was anticipated in the frozen protocol. Skagen's validation count rose
+from 59,505 to 59,514 earlier, on 10 Nov, when its calibration days were added; Skagen's validation runs were repeated
+on the rebuilt windows before the freeze.
+
+Fairway features are available for 97–99% of windows in every region and split (lowest: Oslofjord test, 97.3%).
+Wind is available for every window; surface current for 98.5% (west coast), 84% (Oslofjord, where the inner fjord
+lies outside the sampled grid) and 99.98% (Skagen) of windows.

@@ -162,3 +162,53 @@ which V3-H1 to V3-H4 were all supported. They define what those results do and d
 11. **One test pass, one seed.** The V3 decisions rest on a single run with seed 0. Seed variation was small for A and
     E in V2, but was not re-measured for the V3 60-minute models, and no V3 sensitivity analysis on the test period is
     permitted without being labelled exploratory.
+
+## V4 limitations
+
+These points follow from the frozen design, the validation analysis and the single locked test pass on 1 Dec 2026, in
+which V4-H1 to V4-H5 were all supported. They define what those results do and do not show.
+
+1. **Injected deviations are not real incidents.** V4-H4 measures how often simple, fixed-size manoeuvres added to
+   real tracks are flagged. Real deviations (drift after engine failure, gradual course changes, manoeuvres to avoid
+   other vessels, entry to an unusual area) may look different, may be smaller or slower, and may be exactly the
+   events a fairway-aware model has learned to expect. No real anomaly has been labelled, and the expert review planned
+   with `docs/10_expert_questionnaire.md` has not been carried out.
+2. **A flag is not a judgement of safety.** The deviation score says that a track left its calibrated box; it does not
+   say that the vessel is unsafe, non-compliant or in difficulty, nor that its AIS data are wrong. The false-alarm rate
+   is controlled per horizon over normal traffic as a whole, not for each vessel, route or ship type.
+3. **Position faults are better caught by a simple rule.** The speed-change rule detects 1,000 m position jumps more
+   often than the model at home (69.9% against 51.6%) and, in both transfer regions, 500 and 1,000 m jumps and Skagen's
+   stops. The model is not a replacement for basic data-quality checks, and the study does not separate data faults
+   from behaviour (V4 RQ5 was not addressed).
+4. **Screening is weak in the Oslofjord.** With local calibration the model detects only 13–15% of 60°–90° turns and
+   stops there, against 36–40% at home and 56–63% at Skagen. The reason (wider boxes relative to the deviation, narrow
+   fjord traffic, few vessels: 217 in the screening set) has not been established, so screening performance cannot be
+   assumed for a new waterway without local evaluation.
+5. **Wind and current were tested in one form only.** H adds wind and surface current at the forecast origin, relative
+   to course, to one gradient-boosting learner, and is judged on the mean 60-minute error at home. The equivalence
+   result does not show that wind or current are physically unimportant; values along the predicted path, interactions
+   with vessel type and size (not available in HAIS), extreme conditions and other metrics were not tested. The ±150 m
+   margin was chosen after the validation results had been seen. The NorKyst currents are analyses that assimilate
+   same-day observations, so they contain slightly more information than a real-time forecast; this would favour H, so
+   it does not weaken the null result. October and November 2026 may not include the strongest conditions.
+6. **No vessel attributes in Norway.** HAIS position files contain no ship type, size or draught, so V4 cannot report
+   results by ship group or test whether vessel attributes change transfer, as V2–V3 did. Differences in traffic mix
+   between the home area, the Oslofjord and Skagen are therefore unmeasured.
+7. **Skagen's role differs from the Norwegian regions.** Skagen is evaluated in November rather than October, with a
+   41-day flow map against 18 days in Norway, from a different AIS network (DMA) and with earlier evaluation days that
+   were spent in V2 and V3 and now serve only as map history. Its results combine geographic, seasonal and source
+   differences and cannot be attributed to geography alone.
+8. **A data gap in the Norwegian test period.** Most ground-station data for 23–24 Oct are missing from the HAIS
+   archive (data card). The days were used as delivered; the test set has fewer windows from that period, and whether
+   the missing hours differ systematically (for example in weather) is unknown.
+9. **Coverage holds in aggregate, with less margin at long horizons in new waters.** Locally calibrated coverage at
+   Skagen at 60 minutes is 78.5% (80% box) and 88.7% (90% box): within the ±3-point rule but below nominal. Coverage in
+   the Oslofjord rests on 224 vessels and has 95% confidence intervals about ±5–6 points wide. Calibration was tested on four
+   days immediately before a two-week test period, as in V3.
+10. **Accuracy is still far from operational.** Mean 60-minute errors are 3.9–4.5 km for E in every region, and E's
+    90% box at 60 minutes at home has half-widths of about 7 km. The V4 results concern which information generalises
+    and whether uncertainty is honest, not whether forecasts are precise enough for a specific operational task.
+11. **The hypotheses are validation-informed; one test pass, one seed.** As in V3, the V4 hypotheses, the ±150 m margin
+    and the choice of the six decisive deviation scenarios were set after validation and frozen before any test file
+    existed; the deviation sizes and onset were fixed before validation. The decisions rest on a single run with seed 0.
+    Agreement between validation and test shows stability over adjacent weeks, not across seasons or years.

@@ -455,3 +455,174 @@ In the test evaluation the calibration days (12–15 Oct) precede the evaluated 
   half-widths of 11.0 km along track and 10.1 km across track.
 
 The V3 test period is now spent. Further analyses of these days are post-freeze and exploratory.
+
+
+# V4 VALIDATION RESULTS — not confirmatory test evidence
+
+Validation runs of 6 and 10 Nov 2026 (`results/v4/runs/20261106T*`, `20261110T*`; research log). Models trained on the
+Norwegian west coast, 19 Sep–6 Oct 2026, evaluated on home `val` (7–11 Oct), Oslofjord `transfer_val` (7–11 Oct) and
+Skagen `transfer_val` (30 Oct–3 Nov). These results shaped the V4 hypotheses and are therefore not independent
+evidence for them.
+
+| Setting | CV | A motion | C raw location | E fairway | G wind | H wind + current |
+|---|---:|---:|---:|---:|---:|---:|
+| West coast (home), FDE@60 m | 11,674 | 5,494 | 3,935 | 4,375 | 4,393 | 4,379 |
+| Oslofjord, FDE@60 m | 9,486 | 5,149 | 6,364 | 4,159 | 4,114 | 4,158 |
+| Skagen, FDE@60 m | 4,481 | 4,349 | 9,630 | 3,634 | 3,647 | 3,647 |
+
+- E − A at 60 min was below zero everywhere (home −1,119 m, Oslofjord −990 m, Skagen −714 m), and C − A was above
+  zero in both transfer regions (+1,215 m and +5,281 m): the V1–V3 pattern held with training in another country.
+- G and H stayed within ±45 m of E at 60 min in every region.
+- E's boxes were within 2 points of nominal at home with home calibration. Home calibration under-covered in the
+  Oslofjord (80% box: 68.0 / 70.7% at 20 / 60 min); local calibration restored 80.6 / 80.6% there and 80.1 / 79.8% at
+  Skagen.
+- Deviation screening at home: the model detected 26–41% of the six primary deviations at 20 min while the rules stayed near
+  their 5% false-alarm rate, with control false alarms at 4.6–4.8%. All 18 model − rule gaps had lower 95% bounds above zero.
+- `scripts/v4_decide.py --split val --latest` (10 Nov): all five draft hypotheses supported.
+
+# V4 TEST RESULTS — single locked test pass (1 Dec 2026)
+
+The 13 commands frozen in `docs/05_protocol.md` (freeze `3ad0019`, pinned code `ebed8c6`) were run once, in order, on
+1 Dec 2026; every command exited 0 and none was repeated (research log, 1 Dec; console output in
+`results/v4/test_pass_logs/`). Evaluated days: Norway 16–29 Oct 2026, Skagen 8–21 Nov 2026. Models are trained only on
+the Norwegian west coast, 19 Sep–6 Oct 2026; each region's flow map is built from its own traffic history. Boxes and
+detectors are calibrated on days that precede the evaluated days (Norway 12–15 Oct, Skagen 4–7 Nov). Seed 0.
+Confidence intervals are paired and vessel-grouped (1,000 resamples). The hypotheses were applied mechanically by
+`scripts/v4_decide.py`, written before any test data existed. Sources: `results/v4/runs/20261201T*`,
+`results/v4/tables/*_test*.md` and `results/v4/tables/v4_decision_test.md`.
+
+Rebuilding the data with the test days left every training, validation and transfer-context window unchanged and added
+calibration windows at the boundary only (home +3, Skagen +7; data card). Ground-station data for 23 Oct 19:00 UTC to
+24 Oct 15:55 UTC and after 24 Oct 19:48 UTC are missing from the HAIS archive, so the Norwegian test period has fewer
+windows on those days; this is a logged deviation (data card; research log, 10 Nov).
+
+![V4 test summary](../results/v4/figures/v4_summary_test.png)
+
+*Post-test figure drawn by `scripts/v4_figure.py` from the saved outputs of the single test pass; it adds no analysis
+and does not affect the frozen decisions.*
+
+## Hypotheses
+
+| Hypothesis | Rule | Test result | Outcome |
+|---|---|---|---|
+| V4-H1: fairway context transfers beyond the training area | E − A 95% CI below 0 at 20 and 60 min in the Oslofjord and at Skagen | Oslofjord −310 m (−394 to −233), −951 m (−1,226 to −723); Skagen −112 m (−137 to −91), −694 m (−815 to −597) | **supported** |
+| V4-H2: raw coordinates do not generalise | C − A 95% CI above 0 at 20 and 60 min in both regions | Oslofjord +574 m (+455 to +726), +1,058 m (+705 to +1,484); Skagen +1,703 m (+1,534 to +1,903), +5,220 m (+4,669 to +5,864) | **supported** |
+| V4-H3: local calibration restores coverage | 12 coverage checks (home, Oslofjord, Skagen; 80%/90% boxes; 20/60 min) within ±3 points | 78.5–80.4% (80% boxes); 88.7–90.1% (90% boxes); 12 of 12 pass | **supported** |
+| V4-H4: residual-based screening beats simple rules | 18 model − rule detection gaps at 20 min with 95% CI above 0; control false alarms 4–6% | Smallest gap +20.8 points (turn 30° against distance from CV and against the speed rule); control 4.8% | **supported** |
+| V4-H5: origin-point wind and current do not change home accuracy | H − E at 60 min, 95% CI inside ±150 m | +5 m (−13 to +22) | **supported** |
+
+The individual checks are listed in `results/v4/tables/v4_decision_test.md`.
+
+## Point forecasts: mean error at 20 / 60 minutes (m)
+
+| Setting | Windows (vessels) | CV | A motion | C raw location | E fairway | G wind | H wind + current |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| West coast (home) | 270,125 (946) | 2,807 / 11,677 | 1,642 / 5,525 | 1,281 / 4,032 | 1,278 / 4,515 | 1,281 / 4,529 | 1,288 / 4,519 |
+| Oslofjord | 56,855 (224) | 2,341 / 9,606 | 1,752 / 5,184 | 2,326 / 6,243 | 1,441 / 4,233 | 1,441 / 4,190 | 1,443 / 4,239 |
+| Skagen | 148,973 (1,333) | 872 / 4,793 | 878 / 4,567 | 2,580 / 9,787 | 766 / 3,873 | 766 / 3,888 | 767 / 3,896 |
+
+Paired differences (m, 95% CI; negative = first model better) and E's relative change against A:
+
+| Setting | E − A, 20 min | E − A, 60 min | C − A, 20 min | C − A, 60 min | E vs A, 20 / 60 min |
+|---|---|---|---|---|---|
+| West coast (home) | −364 (−393 to −331) | −1,010 (−1,135 to −888) | −360 (−407 to −317) | −1,493 (−1,690 to −1,307) | −22.2% / −18.3% |
+| Oslofjord | −310 (−394 to −233) | −951 (−1,226 to −723) | +574 (+455 to +726) | +1,058 (+705 to +1,484) | −17.8% / −18.3% |
+| Skagen | −112 (−137 to −91) | −694 (−815 to −597) | +1,703 (+1,534 to +1,903) | +5,220 (+4,669 to +5,864) | −12.8% / −15.2% |
+
+Environmental features, paired difference at 60 min (m, 95% CI): H − E home +5 (−13 to +22), Oslofjord +5 (−25 to
++34), Skagen +23 (+16 to +30); G − E home +14 (+4 to +24), Oslofjord −43 (−67 to −22), Skagen +14 (+10 to +19).
+
+Motion only against constant velocity, 60 min: home −6,153 m (−7,379 to −4,925), Oslofjord −4,422 m (−5,902 to
+−2,795), Skagen −226 m (−738 to +169).
+
+## Prediction boxes: coverage (model E)
+
+Marginal empirical coverage over all windows of a setting (95% CI, vessel bootstrap).
+
+| Setting | Calibration | 80% box, 20 min | 80% box, 60 min | 90% box, 20 min | 90% box, 60 min |
+|---|---|---|---|---|---|
+| West coast (home) | home | 80.4% (79.2–81.5) | 80.1% (78.7–81.5) | 90.1% (89.4–90.9) | 89.9% (89.0–90.7) |
+| Oslofjord | home | 67.5% (62.1–73.8) | 70.2% (62.9–76.8) | 81.3% (77.3–85.5) | 84.2% (78.7–89.4) |
+| Oslofjord | local | 79.9% (75.4–84.9) | 79.6% (73.1–85.6) | 90.0% (87.8–92.3) | 89.3% (85.7–92.8) |
+| Skagen | home | 81.4% (80.1–82.7) | 75.5% (73.9–76.8) | 89.4% (88.5–90.3) | 85.3% (84.0–86.4) |
+| Skagen | local | 79.7% (78.3–80.9) | 78.5% (76.9–79.9) | 89.6% (88.7–90.5) | 88.7% (87.4–89.8) |
+
+Before conformal adjustment E's quantile boxes cover only 52–61% (80% boxes) and 73–81% (90% boxes); the adjustment is
+essential in every region. A and H reach the same coverage after calibration (A 78.8–80.9%, H 78.5–80.3% for 80% boxes
+at 20 and 60 min).
+
+## Prediction boxes: half-widths along / cross-track (m)
+
+Local calibration for the Oslofjord and Skagen, home calibration for the home area.
+
+| Setting | Model | 80% box, 20 min | 80% box, 60 min | 90% box, 20 min | 90% box, 60 min |
+|---|---|---|---|---|---|
+| West coast (home) | E | 1,461 / 1,439 | 5,530 / 5,016 | 2,012 / 2,026 | 7,408 / 6,950 |
+| West coast (home) | A | 2,090 / 1,993 | 7,035 / 6,394 | 2,762 / 2,752 | 9,201 / 8,663 |
+| Oslofjord | E | 1,943 / 1,821 | 6,026 / 5,807 | 2,509 / 2,510 | 7,854 / 7,807 |
+| Oslofjord | A | 2,375 / 2,193 | 6,368 / 5,631 | 3,010 / 2,941 | 8,138 / 7,428 |
+| Skagen | E | 845 / 784 | 5,000 / 4,526 | 1,277 / 1,230 | 7,146 / 6,785 |
+| Skagen | A | 1,068 / 1,114 | 6,145 / 6,004 | 1,624 / 1,813 | 8,370 / 8,313 |
+
+## Deviation screening: detection at 20 minutes (α = 0.05)
+
+Share of windows flagged at the 20-minute horizon. Model = E's calibrated box score; rules: distance from the
+constant-velocity forecast, course change, speed change. All detectors are calibrated to the same false-alarm rate.
+
+| Deviation | Home model | Home best rule | Oslofjord model | Oslofjord best rule | Skagen model | Skagen best rule |
+|---|---:|---:|---:|---:|---:|---:|
+| none (control) | 4.8% | 4.9% | 5.4% | 6.1% | 4.7% | 5.4% |
+| turn 15° | 14.6% | 4.8% | 5.6% | 6.1% | 17.3% | 5.7% |
+| turn 30° | 25.5% | 4.8% | 8.6% | 6.5% | 40.4% | 6.6% |
+| turn 60° | 36.0% | 4.8% | 13.1% | 7.5% | 56.3% | 10.0% |
+| turn 90° | 39.5% | 4.8% | 14.7% | 7.9% | 61.1% | 14.9% |
+| stop | 38.2% | 6.9% | 15.3% | 20.1% | 62.8% | 79.3% |
+| speed ×0.5 | 29.6% | 5.0% | 10.7% | 6.2% | 48.8% | 11.7% |
+| speed ×1.5 | 32.9% | 6.6% | 12.9% | 8.5% | 54.4% | 15.2% |
+| jump 500 m | 30.4% | 5.5% | 9.8% | 29.1% | 46.4% | 61.8% |
+| jump 1,000 m | 51.6% | 69.9% | 24.3% | 89.5% | 71.5% | 97.3% |
+
+Evaluated windows (anchor speed ≥ 5 kn): home 205,702 (927 vessels), Oslofjord 34,474 (217), Skagen 99,819 (1,321).
+"Best rule" is the highest of the three rules for that row, chosen after the fact, so it flatters the rules; the
+frozen test compares the model with each rule separately. Full tables, including 15°, ×0.75, ×1.25 and 200 m
+scenarios, first-flag detection and delays: `results/v4/tables/deviation_E_fairway_*test*.md`.
+
+Paired gaps outside the home area (descriptive): at Skagen the model beats every rule for every turn and speed
+scenario (lower 95% bounds above 0); the speed rule is better for stops (−16.5 points) and jumps of 500 and 1,000 m.
+In the Oslofjord the model beats each rule for turns of 60° and 90°, ×0.5 and ×1.5, and beats the distance and course
+rules for stops; for 30° turns it beats only the course rule, and it does not separate from any rule for 15° turns,
+×0.75 and ×1.25; the speed rule is better
+for 500 and 1,000 m jumps.
+
+## Findings
+
+- **Training in another country gives the same answer as in Denmark.** Fairway context improves on motion only in
+  both waterways the model has never seen: 18% lower mean error in the Oslofjord at both horizons and 13% / 15% lower
+  at Skagen. The test differences match validation closely (60-min E − A: Oslofjord −951 m on test against −990 m on
+  validation; Skagen −694 m against −714 m).
+- **Raw coordinates help at home and fail elsewhere.** At home C is the most accurate model at 60 min (C − A
+  −1,493 m; E − C +483 m, descriptive), as in V1–V3. In the Oslofjord C is worse than motion only, and at Skagen C is
+  worse even than constant velocity (60-min error 9.8 km against 4.8 km).
+- **At Skagen, motion-only learning adds nothing over constant velocity** (A − CV at 60 min −226 m, CI across zero):
+  what a model learns from Norwegian motion alone does not transfer to Skagen's traffic, while the fairway features do.
+- **Wind and current at the origin change nothing that matters.** The H − E difference at home is +5 m (−13 to +22),
+  about 0.1% of E's 60-minute error; the largest difference in any region is 43 m. This holds for
+  this representation (origin values, one learner, a 60-minute metric) and says nothing about whether wind or current
+  matter physically.
+- **Calibration has to be local.** Home-calibrated boxes are honest at home but too narrow elsewhere (Oslofjord 80%
+  box 67.5–70.2%; Skagen 75.5% at 60 min). Four days of local calibration bring every setting within 1.5 points of
+  nominal, without retraining. Coverage in the Oslofjord has wide intervals (224 vessels).
+- **Fairway context also narrows the boxes** at the same coverage at home and at Skagen (home 80% box at 20 min:
+  1,461 / 1,439 m for E against 2,090 / 1,993 m for A). In the Oslofjord the 60-minute boxes are similar.
+- **Residual-based screening catches behavioural deviations that rules miss, but not data faults.** At home the model
+  detects 26–40% of turns of 30° or more, stops and ±50% speed changes at 20 minutes, while the three rules stay at
+  their 5% false-alarm rate. The speed rule remains the better detector of large position jumps (1,000 m: 69.9% against
+  51.6%), as on validation, which supports keeping a simple data-fault check alongside the model.
+- **Screening transfers to Skagen but is weak in the Oslofjord.** With local calibration the model detects more at
+  Skagen than at home (56–63% for turns of 60° or more and stops), but only 13–15% of the same deviations in the
+  Oslofjord. The Oslofjord boxes are wider relative to the injected deviations, and its narrow fjord traffic is not
+  well represented by the west-coast training data; this was not investigated further.
+- **Calibrated is not the same as useful.** E's 90% box at 60 minutes at home has half-widths of 7.4 km along track
+  and 7.0 km across track, and the mean 60-minute error is still 3.9–4.5 km in every region.
+
+The V4 test period is now spent. Further analyses of these days are post-freeze and exploratory.

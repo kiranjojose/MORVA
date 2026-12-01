@@ -477,3 +477,13 @@ are post-freeze and labelled exploratory.
 
 **FROZEN on 2026-11-10 before ordering, downloading or inspecting any V4 test-period data.** The `test` and
 `transfer_test` splits are now available only for the single pass above.
+
+## V4 test pass record (added 2026-12-01, after the test pass)
+
+The single V4 test pass was run on 1 Dec 2026 at commit `49b1dc1` (code and configuration unchanged from `ebed8c6`;
+later commits added only manifests and log entries). Every data-preparation command and all 13 test commands exited 0
+and none was repeated. `scripts/v4_decide.py --split test` found **V4-H1, V4-H2, V4-H3, V4-H4 and V4-H5 supported**
+(`results/v4/tables/v4_decision_test.md`). Two deviations are recorded in `docs/08_research_log.md`: ground-station
+data for most of 23–24 Oct 2026 are missing from the HAIS archive and the days were used as delivered (10 Nov), and
+command 5 ran for 2 h 43 min because the computer slept during it; the process was suspended, not restarted, and
+produced one run (1 Dec). The `test` and `transfer_test` splits of V4 are spent. The frozen text above is unchanged.

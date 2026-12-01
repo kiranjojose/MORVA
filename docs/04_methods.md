@@ -218,3 +218,91 @@ Interval evaluation reports joint-box coverage with the same grouped interval an
 half-widths. Coverage is aggregate over all windows in a setting; it is not conditional coverage within a vessel type,
 regime or location. The pre-written `scripts/v3_decide.py` reads saved summaries and applies the frozen hypothesis
 rules mechanically; it neither fits a model nor selects a threshold.
+
+## V4: Norwegian waters, deviation screening and environmental context
+
+V4 is configured in `configs/v4/data.yaml` and `configs/v4/experiment.yaml`; earlier configurations are unchanged. The
+hypotheses and the one-pass test procedure were frozen in `docs/05_protocol.md` at commit `3ad0019`, with code,
+configuration and decision rules pinned at `ebed8c6`. The prediction task, window rules, residual learner, quantile
+boxes and split-conformal adjustment are those of V3 (above); only the differences are described here.
+
+### Sources and regions
+
+Norwegian AIS comes from Kystverket Historisk AIS (HAIS), ordered by date and area and delivered as daily Parquet
+files. `src/morva/ingestion/kystverket.py` maps them to the common schema, reading every column except the Spark
+`geometry` column, which Polars cannot decode. Only Class A reports from shore stations (`data_source` G) are kept;
+satellite reports are sparse (median interval 47 s for moving vessels) and arrive with different timing. The HAIS
+position files carry no ship type, dimensions or draught, so the vessel-attribute feature sets (B, D, F) and results
+by ship group are not available in V4. Skagen continues to use the DMA source.
+
+| Region | Box | Role | Calendar |
+|---|---|---|---|
+| West coast (home) | 59.0–61.2° N, 4.4–6.0° E (Karmsund to Fedje/Mongstad) | The only training area | `no2026` |
+| Oslofjord | 58.8–59.9° N, 10.2–11.0° E, cropped by HAIS to Norwegian waters | Independent Norwegian waterway | `no2026` |
+| Skagen | 57.2–58.0° N, 9.6–11.2° E (V2/V3 box) | Danish waterway, link to V2/V3 | `dk2026b` |
+
+| Purpose | `no2026` (west coast, Oslofjord) | `dk2026b` (Skagen) | Home label | Transfer label |
+|---|---|---|---|---|
+| Model fitting and flow-map history | 19 Sep–6 Oct 2026 | 19 Sep–29 Oct 2026 (map only) | `train` | `transfer_context` |
+| Model selection | 7–11 Oct | 30 Oct–3 Nov | `val` | `transfer_val` |
+| Interval and detector calibration | 12–15 Oct | 4–7 Nov | `calib` | `transfer_calib` |
+| Locked evaluation | 16–29 Oct | 8–21 Nov | `test` | `transfer_test` |
+
+Skagen's V2 and V3 evaluation days are spent, so it is evaluated on new November days; its earlier days, including
+those already used for evaluation, now serve only as traffic history for its flow map. Skagen's map therefore draws
+on 41 days against 18 in Norway. The home box was fixed on 5 Nov from a single map-period day (24 Sep 2026), whose
+moving Class A traffic (439 vessels, 109,582 vessel-minutes above 5 kn) matched the Danish V1–V3 home area on the same
+day (397 and 104,756). No longitude-band spatial hold-out is used: the home area runs north–south, and the Oslofjord
+and Skagen provide the transfer tests.
+
+### Feature sets
+
+A (motion), C (motion + raw position) and E (motion + V3 fairway features) keep their V3 definitions. Two new sets add
+environmental context at the forecast origin, expressed relative to the vessel's course:
+
+- **G_wind** = E + MEPS 10 m wind: speed and the along-course and starboard components of the direction towards
+  which the wind blows.
+- **H_wind_current** = G + NorKyst v3 surface current: speed and its along-course and starboard components.
+
+`src/morva/context/environment.py` reads both models from MET Norway's THREDDS server over OPeNDAP, only around each
+region, and caches them per day. Wind for each hour comes from the deterministic MEPS run (2.5 km) started 3–5 h
+earlier, so only forecasts issued before the valid time are used; two runs missing from the archive are replaced by
+the previous run (lead 6–8 h). MEPS `wind_direction` is relative to true north. Surface current comes from the NorKyst
+v3 hourly analysis (800 m grid, sampled at every second point). The analyses assimilate same-day observations, so the
+current is not strictly what a forecaster would have had at the origin; this is stated as a limitation. Values are
+taken from the nearest grid point within 5 km (wind) or 2 km (current); further away the feature is missing, which the
+learner handles natively. Wind was found for 100% of windows in every region and current for 98.5% (west coast), 84%
+(Oslofjord, where the inner fjord lies outside the sampled grid) and 99.98% (Skagen).
+
+### Deviation screening (`src/morva/anomaly/deviation.py`, `morva deviation`)
+
+No real anomaly labels exist, so detection is measured on deviations injected into the observed future of real test
+windows. The history is never altered, so the model and the rules see exactly what they would have seen at the
+origin. All settings were fixed in `configs/v4/experiment.yaml` on 4 Nov, before any V4 validation analysis:
+
+- **Windows:** anchor speed at least 5 kn (the moving regime). Each deviation starts 10 min into the forecast.
+- **Scenarios:** turns of 15°, 30°, 60° and 90° at 10° per minute (half to port, half to starboard); a stop by linear
+  deceleration over 5 min; speed changes ×0.5, ×0.75, ×1.25 and ×1.5; position jumps of 200, 500 and 1,000 m on a
+  random bearing (data faults, not behaviour); and an unchanged control copy.
+- **Model score:** at each horizon, how far the true position lies outside E's 80% box, in units of the box
+  half-width, on the worse axis; a running maximum over knots, so it uses only the future observed so far.
+- **Rule scores**, calibrated in exactly the same way: distance from the constant-velocity forecast, largest course
+  change and largest speed change since the origin.
+- **Calibration:** each score becomes a conformal p-value against the same score on unchanged calibration windows,
+  p = (1 + #{calibration scores ≥ score}) / (n + 1). Flagging at p ≤ α then gives a false-alarm rate of at most α
+  per horizon for exchangeable windows, so every detector is compared at the same false-alarm rate. The primary
+  level is α = 0.05 (0.01 is also reported). The first-flag analysis uses α / 7 (Bonferroni over the seven knots)
+  and reports the median delay from onset to first flag.
+
+Home windows are calibrated on home `calib`; Oslofjord and Skagen on their own `transfer_calib`. The detection gap
+(model minus each rule on the same windows) gets a vessel-grouped bootstrap 95% CI. Because the model is not retrained
+on deviations, detection measures how surprising a deviation is relative to the expected path, not a learned
+classifier.
+
+### Decisions
+
+`scripts/v4_decide.py`, written before the freeze and covered by `tests/test_v4_decide.py`, reads the saved run
+summaries and applies the frozen rules: 4 checks each for V4-H1 and V4-H2, 12 coverage checks for V4-H3, 18
+detection-gap checks plus the control band for V4-H4, and one equivalence check for V4-H5. For the test split it
+refuses `--latest` and refuses to decide if any required run exists more than once. `scripts/v4_figure.py` draws the
+post-test summary figure from the same summaries; it fits and recomputes nothing.

@@ -1,7 +1,7 @@
 # MORVA
 
-**Context-aware vessel manoeuvre prediction from AIS, with reproducible baselines, manoeuvring-regime analysis and
-explicit generalisation tests, including transfer to independent waterways.**
+**Context-aware vessel manoeuvre prediction from AIS, with reproducible baselines, manoeuvring-regime analysis,
+explicit generalisation tests, including transfer to independent waterways, and calibrated deviation screening.**
 
 MORVA (Maritime Operational Reasoning and Vessel Analytics) is an independent maritime machine-learning research project. It asks a focused question:
 
@@ -12,7 +12,10 @@ Raw coordinates give strong local accuracy but make prediction worse in unseen w
 from historical traffic fixes this: it beats motion-only models in the training area and in two independently
 evaluated Danish waterways (V2). Whether geography transfers depends on how it is encoded. At a 60-minute horizon,
 fairway context learned in Denmark also transfers to the Salish Sea in the USA, and prediction boxes reach their
-stated coverage in new waters once calibrated on a few days of local data (V3).
+stated coverage in new waters once calibrated on a few days of local data (V3). Trained instead on the Norwegian
+west coast, the same pattern holds in the Oslofjord and at Skagen; the calibrated forecast boxes flag injected turns,
+stops and speed changes far more often than simple rules at the same false-alarm rate; and wind and current at the
+forecast origin add nothing measurable (V4).
 
 The project combines AIS data engineering, geospatial processing, interpretable kinematic models, residual machine
 learning and leakage-aware evaluation. It is an offline research prototype, not a real-time or safety-certified
@@ -30,19 +33,19 @@ local routes. That is why MORVA measures transfer as well as accuracy.
 
 ## Study at a glance
 
-| Item | V1 | V2 | V3 |
-|---|---|---|---|
-| Data | Danish Maritime Authority historical shore-based AIS, Class A | same | DMA (Denmark) and NOAA/BOEM Marine Cadastre (USA), Class A |
-| Period | 19 Sep–6 Oct 2026 (18 days) | 19 Sep–15 Oct 2026 (27 days) | 19 Sep–29 Oct (41 days): 2026 in Denmark, same calendar dates in 2025 in the USA |
-| Split | train 19–30 Sep; validation 1–3 Oct; test 4–6 Oct | train 19–30 Sep; validation 1–6 Oct; test 7–15 Oct | train 19 Sep–6 Oct; validation 7–11 Oct; calibration 12–15 Oct; test 16–29 Oct |
-| Training area | Home: Great Belt, Øresund, southern Kattegat | Home only | Home only |
-| Evaluation settings | Home; home with unseen vessels; home with held-out longitude bands | V1 settings plus two independent waterways | Home, Bornholm, Skagen, Salish Sea (primary US) and Houston (descriptive) |
-| Prediction task | 20-minute history → 20-minute future at one-minute resolution | same | 20-minute history → 60-minute future at one-minute resolution |
-| Baselines | Persistence, CV, CTRV, damped CTRV, CV Kalman filter | same | same |
-| Learned model | Gradient-boosted residual correction to constant velocity | same model and hyperparameters in every region | same, plus quantile models for prediction boxes with split-conformal calibration (home or local) |
-| Feature sets | A motion; B + vessel; C + raw location; D all | adds E motion + fairway; F motion + vessel + fairway | A–F, with fairway features extended to 60 minutes ahead |
-| Hypotheses | V1-H1 to V1-H4b, frozen 11 Oct | V2-H1, V2-H2, frozen 21 Oct, plus two pre-test amendments | V3-H1 to V3-H4, frozen 26 Oct |
-| Metrics | ADE, FDE and horizon errors with vessel-grouped bootstrap intervals | same | same, plus paired differences at every horizon, box coverage and box width |
+| Item | V1 | V2 | V3 | V4 |
+|---|---|---|---|---|
+| Data | Danish Maritime Authority historical shore-based AIS, Class A | same | DMA (Denmark) and NOAA/BOEM Marine Cadastre (USA), Class A | Kystverket Historisk AIS (Norway, shore stations) and DMA (Skagen), Class A; MET Norway MEPS wind and NorKyst v3 current |
+| Period | 19 Sep–6 Oct 2026 (18 days) | 19 Sep–15 Oct 2026 (27 days) | 19 Sep–29 Oct (41 days): 2026 in Denmark, same calendar dates in 2025 in the USA | Norway 19 Sep–29 Oct 2026 (41 days); Skagen 19 Sep–21 Nov 2026 |
+| Split | train 19–30 Sep; validation 1–3 Oct; test 4–6 Oct | train 19–30 Sep; validation 1–6 Oct; test 7–15 Oct | train 19 Sep–6 Oct; validation 7–11 Oct; calibration 12–15 Oct; test 16–29 Oct | Norway as V3 (dates in 2026); Skagen: map 19 Sep–29 Oct, validation 30 Oct–3 Nov, calibration 4–7 Nov, test 8–21 Nov |
+| Training area | Home: Great Belt, Øresund, southern Kattegat | Home only | Home only | Norwegian west coast (Karmsund to Fedje/Mongstad) |
+| Evaluation settings | Home; home with unseen vessels; home with held-out longitude bands | V1 settings plus two independent waterways | Home, Bornholm, Skagen, Salish Sea (primary US) and Houston (descriptive) | Home, Oslofjord, Skagen |
+| Prediction task | 20-minute history → 20-minute future at one-minute resolution | same | 20-minute history → 60-minute future at one-minute resolution | same as V3 |
+| Baselines | Persistence, CV, CTRV, damped CTRV, CV Kalman filter | same | same | same |
+| Learned model | Gradient-boosted residual correction to constant velocity | same model and hyperparameters in every region | same, plus quantile models for prediction boxes with split-conformal calibration (home or local) | same as V3, plus a deviation score: conformal p-values from E's calibrated boxes, compared with three rule detectors on injected deviations |
+| Feature sets | A motion; B + vessel; C + raw location; D all | adds E motion + fairway; F motion + vessel + fairway | A–F, with fairway features extended to 60 minutes ahead | A, C, E; adds G = E + wind and H = G + surface current (no vessel attributes in Norwegian data) |
+| Hypotheses | V1-H1 to V1-H4b, frozen 11 Oct | V2-H1, V2-H2, frozen 21 Oct, plus two pre-test amendments | V3-H1 to V3-H4, frozen 26 Oct | V4-H1 to V4-H5, frozen 10 Nov |
+| Metrics | ADE, FDE and horizon errors with vessel-grouped bootstrap intervals | same | same, plus paired differences at every horizon, box coverage and box width | same as V3, plus detection rate at a fixed false-alarm rate |
 
 V2 regions and prediction windows (vessels in brackets):
 
@@ -97,6 +100,42 @@ Further observations:
 
 Other seasons and waterway types were not tested in V2. The hypotheses, both pre-test amendments and every test
 command are recorded in the [protocol](docs/05_protocol.md) and [research log](docs/08_research_log.md).
+
+## V4 result: Norwegian training, deviation screening and environmental context
+
+V4 moves the training area to the Norwegian west coast, using Kystverket's historical AIS, and evaluates transfer in
+the Oslofjord and at Skagen (November days, as its earlier days are spent). It adds two questions: whether a score from
+the calibrated V3 boxes detects injected deviations better than simple rules, and whether wind and surface current
+from MET Norway's models improve forecasts. Five hypotheses were frozen on 10 Nov 2026 and tested once (Norway 16–29
+Oct, Skagen 8–21 Nov); **all five were supported**.
+
+![V4 test summary](results/v4/figures/v4_summary_test.png)
+
+Mean error at 20 / 60 minutes on the locked V4 test period (m):
+
+| Model | West coast (home) | Oslofjord | Skagen |
+|---|---:|---:|---:|
+| Constant velocity | 2,807 / 11,677 | 2,341 / 9,606 | 872 / 4,793 |
+| A: motion only | 1,642 / 5,525 | 1,752 / 5,184 | 878 / 4,567 |
+| C: + raw location | 1,281 / **4,032** | 2,326 / 6,243 | 2,580 / 9,787 |
+| E: motion + fairway | **1,278** / 4,515 | **1,441 / 4,233** | **766 / 3,873** |
+| H: E + wind + current | 1,288 / 4,519 | 1,443 / 4,239 | 767 / 3,896 |
+
+1. **Fairway context transfers from Norway too.** E beats A in the Oslofjord (−310 m at 20 min, −951 m at 60 min) and
+   at Skagen (−112 m, −694 m), all 95% CIs below zero (V4-H1). Raw coordinates are best at home at 60 minutes but
+   worse than A in both new waterways, and at Skagen worse than constant velocity (V4-H2).
+2. **Local calibration gives honest boxes** in all three regions: 78.5–80.4% for 80% boxes and 88.7–90.1% for 90%
+   boxes at 20 and 60 minutes (V4-H3). Home calibration alone under-covers in the Oslofjord (about 70%).
+3. **Calibrated residuals flag deviations that rules miss.** At home, at a 5% false-alarm rate, the box score detects
+   26–40% of injected turns (30–90°), stops and ±50% speed changes within 20 minutes; rules based on distance from
+   constant velocity, course change or speed change stay at about 5%. All 18 paired gaps are above zero (V4-H4).
+   A speed rule still catches large position jumps better, and screening was weak in the Oslofjord (13–15% for the
+   largest turns and stops).
+4. **Wind and current at the forecast origin change nothing that matters:** H − E at 60 minutes at home is +5 m (−13
+   to +22), inside the ±150 m equivalence margin (V4-H5).
+
+Details are in [docs/06_results.md](docs/06_results.md); the frozen hypotheses and every test command are in the
+[protocol](docs/05_protocol.md) and [research log](docs/08_research_log.md).
 
 ## V3 result: 60-minute transfer across countries and calibrated boxes
 
@@ -246,7 +285,7 @@ windows from one vessel are not independent.
 ## Reproducible pipeline
 
 ```text
-raw DMA ZIP/CSV (V3 adds Marine Cadastre files) + checksummed manifests
+raw DMA ZIP/CSV (V3 adds Marine Cadastre, V4 Kystverket HAIS Parquet) + checksummed manifests
   → ingest: AOI and Class A filtering, schema conversion, exact de-duplication
   → quality: sentinel normalisation, flags and quality report
   → tracks: gap-based segmentation and vessel metadata
@@ -254,7 +293,9 @@ raw DMA ZIP/CSV (V3 adds Marine Cadastre files) + checksummed manifests
   → baselines: persistence, CV, CTRV, damped CTRV and CV Kalman
   → fairway (V2): traffic-flow maps from the training period and fairway features per window
   → learning: residual GBM with motion/vessel/location/fairway ablations
+  → environment (V4): MEPS wind and NorKyst surface current at the forecast origin
   → intervals (V3): quantile boxes with split-conformal calibration
+  → deviation (V4): injected deviations, conformal p-values for the box score and rule detectors
   → evaluation: horizon metrics, paired differences, grouped confidence intervals
   → analysis: regimes, vessel hold-out, spatial hold-out and sensitivity tests
 ```
@@ -286,11 +327,12 @@ uv run morva gbm --split transfer_val --region bornholm
 ```
 
 V3 runs with `--data-config configs/v3/data.yaml --exp-config configs/v3/experiment.yaml`; `make smoke-v3` runs it
-end to end on synthetic data.
+end to end on synthetic data. V4 uses `configs/v4/` in the same way; its additional commands are `environment` and
+`deviation`.
 
-Outputs go to `results/` (V1), `results/v2/` and `results/v3/`, set by `results_dir` in each experiment config. The
-`test` and `transfer_test` splits are protected by `--confirm-test`. All three test periods have been used once for
-their recorded runs and must not be used for further model development.
+Outputs go to `results/` (V1), `results/v2/`, `results/v3/` and `results/v4/`, set by `results_dir` in each
+experiment config. The `test` and `transfer_test` splits are protected by `--confirm-test`. All four test periods
+have been used once for their recorded runs and must not be used for further model development.
 
 Built with Polars, PyArrow, NumPy, scikit-learn (histogram gradient boosting), DuckDB and Matplotlib; tested with
 pytest and Ruff. PyTorch is an optional dependency kept for later sequence-model work.
@@ -299,11 +341,13 @@ pytest and Ruff. PyTorch is an optional dependency kept for later sequence-model
 
 | Path | Purpose |
 |---|---|
-| `src/morva/ingestion/` | DMA ingestion, manifests and synthetic data |
+| `src/morva/ingestion/` | DMA, Marine Cadastre and Kystverket HAIS ingestion, manifests and synthetic data |
 | `src/morva/quality/` | Sentinel normalisation and quality flags |
 | `src/morva/trajectories/` | Track segmentation and vessel metadata |
 | `src/morva/features/` | Windows, motion features and regimes |
+| `src/morva/context/` | MEPS wind and NorKyst surface-current readers (V4) |
 | `src/morva/models/` | Kinematic baselines, Kalman filter and residual GBM |
+| `src/morva/anomaly/` | Deviation injection, rule detectors and conformal p-values (V4) |
 | `src/morva/evaluation/` | Splits, metrics and grouped uncertainty |
 | `src/morva/viz/` | Maps and result visualisations |
 | `configs/` | Data and experiment configuration |
@@ -326,10 +370,12 @@ pytest and Ruff. PyTorch is an optional dependency kept for later sequence-model
 
 ## Scope and limitations
 
-The results cover autumn traffic only (19 Sep–29 Oct) and Class A transmitters. Models are trained in one Danish area.
-V2 and V3 evaluate them in two other Danish waterways and two US waterways, but the US data come from a different year
-(2025) and a sparser source, and Houston shows no benefit. The learned comparison uses one model family and one seed
-in V3. Fairway context and local calibration both need historical traffic for the waterway, so they do not apply to
+The results cover autumn traffic only (19 Sep–21 Nov) and Class A transmitters. V1–V3 train in one Danish area and
+evaluate in two other Danish waterways and two US waterways, but the US data come from a different year (2025) and a
+sparser source, and Houston shows no benefit. V4 trains on the Norwegian west coast and evaluates in the Oslofjord and
+at Skagen; Norwegian AIS has no ship type or size. The learned comparison uses one model family and one seed in V3
+and V4. Deviation screening is measured on injected deviations, not real incidents, and a flag is not a judgement of
+safety. Fairway context and local calibration both need historical traffic for the waterway, so they do not apply to
 waters without AIS history. V3 coverage is aggregate, not per ship type or location, and calibrated boxes are wide at
 60 minutes. AIS omits control commands, route intent and several environmental and interaction variables.
 
@@ -338,10 +384,10 @@ VTS procedures. See the full [limitations](docs/07_limitations.md).
 
 ## Next research steps
 
-1. Norwegian waters, deviation screening from calibrated forecast residuals against simple rule baselines, and wind
-   and current as controlled feature sets (proposed V4; data access checked, see the
+1. Model surrounding-vessel interactions under the same controlled evaluation (planned V5; see the
    [roadmap](docs/00_plan.md)).
-2. Model surrounding-vessel interactions under the same controlled evaluation (planned V5).
+2. Evaluate deviation screening on real cases reviewed by maritime experts, and separate AIS data faults from
+   behaviour; find out why screening was weak in the Oslofjord.
 3. Test transfer across seasons and with sparser traffic history, and how often local calibration must be refreshed.
 4. Add chart-based context that does not need traffic history (coastline, bathymetry, port proximity), and multiple
    plausible future trajectories near junctions in place of a single box.
@@ -350,12 +396,15 @@ VTS procedures. See the full [limitations](docs/07_limitations.md).
 ## Data access
 
 Historical AIS files are available from the
-[Danish Maritime Authority](https://www.dma.dk/safety-at-sea/navigational-information/ais-data) and, for US waters,
-from NOAA/BOEM [Marine Cadastre](https://hub.marinecadastre.gov/pages/vesseltraffic). Raw files are not redistributed
+[Danish Maritime Authority](https://www.dma.dk/safety-at-sea/navigational-information/ais-data), for US waters from
+NOAA/BOEM [Marine Cadastre](https://hub.marinecadastre.gov/pages/vesseltraffic), and for Norwegian waters from the
+Norwegian Coastal Administration's [Historisk AIS](https://hais.kystverket.no/) (contains data under the Norwegian
+licence for Open Government data, NLOD, made available by Kystverket). Wind and current come from MET Norway's MEPS and
+NorKyst v3 archives on [thredds.met.no](https://thredds.met.no/) (credit: MET Norway). Raw files are not redistributed
 here. The [data card](docs/03_data_card.md) records the study selection, observed quality, source terms and known
 biases.
 
 ## Licence
 
-Code is released under the [MIT License](LICENSE). DMA and Marine Cadastre AIS data are not included and remain
-subject to their providers' terms.
+Code is released under the [MIT License](LICENSE). DMA, Marine Cadastre and Kystverket AIS data and MET Norway model
+data are not included and remain subject to their providers' terms.

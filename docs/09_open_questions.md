@@ -1,6 +1,6 @@
 # 09 — Open research questions
 
-These questions define work that remains after V1. Completed decisions and hypothesis provenance are recorded in
+These questions define work that remains after V1; questions raised by V4 are added at the end. Completed decisions and hypothesis provenance are recorded in
 `docs/04_methods.md`, `docs/05_protocol.md` and `docs/08_research_log.md`.
 
 ## Transferable geographic representation
@@ -56,3 +56,19 @@ These questions define work that remains after V1. Completed decisions and hypot
 4. How should legitimate avoidance, pilotage, weather response and port manoeuvring be distinguished from concerning
    behaviour?
 5. What false-alarm rate is acceptable for human review?
+
+## Raised by V4 (added 2026-12-01)
+
+1. Why does deviation screening work well at Skagen and at home but detect only 13–15% of large turns and stops in the
+   Oslofjord? Candidate causes: wider boxes relative to the deviation, narrow fjord geometry, few vessels, or traffic
+   unlike the west-coast training data.
+2. How do injected deviations compare with real ones? Expert review of real flagged cases
+   (`docs/10_expert_questionnaire.md`) is the natural next check.
+3. Can the box score and a simple speed rule be combined so that data faults (position jumps) and behaviour are both
+   caught and told apart?
+4. Why does motion-only learning trained in Norway add nothing over constant velocity at Skagen, while fairway features
+   do? Is motion behaviour more region-specific than flow structure?
+5. Would wind and current help if sampled along the predicted path, combined with vessel size, or tested in severe
+   weather, rather than at the forecast origin in autumn conditions?
+6. Can ship type and size for Norwegian traffic be obtained (for example from Kystverket's static data) so that V4 can
+   be reported by ship group?

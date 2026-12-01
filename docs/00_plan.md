@@ -184,7 +184,14 @@ All confidence intervals remain paired and vessel-grouped.
 
 ## V4 — Norwegian waters, deviation screening and environmental context (proposed 3 Nov 2026)
 
-**Status: training area chosen (4 Nov 2026): Norway.** Draft split and regions are in `configs/v4/`: home
+**Status: experimentally complete (test pass 1 Dec 2026).** All five frozen hypotheses were supported: trained on the
+Norwegian west coast, fairway context transferred to the Oslofjord and Skagen at 20 and 60 minutes, raw coordinates
+failed in both, locally calibrated boxes reached nominal coverage in all three regions, the calibrated box score
+detected the injected turns, stops and speed changes far more often than simple rules at the same false-alarm rate,
+and origin-point wind and current did not change home-area accuracy (`docs/06_results.md`). Large position jumps are
+still caught better by a speed rule, and screening was weak in the Oslofjord. The plan as written before V4 follows.
+
+**Training area chosen (4 Nov 2026): Norway.** Draft split and regions are in `configs/v4/`: home
 `west_coast` (59.0–61.2° N, 4.4–6.0° E, fixed 5 Nov from a one-day traffic count), Oslofjord as an independent
 Norwegian waterway, and Skagen on new evaluation days (val 30 Oct–3 Nov, calib 4–7 Nov, test 8–21 Nov 2026) because
 its V2/V3 days are spent. Norwegian regions use the V3 calendar dates in 2026, which no version has used. HAIS position

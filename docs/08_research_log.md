@@ -405,3 +405,13 @@ All with `--confirm-test`. Run folders `results/v2/runs/20261021T2*`; tables in 
   - H4: all 18 model − rule detection gaps at 20 min have 95% CI lower bounds above 0 (smallest gap +20.8 points, turn_30 against cv_distance and speed); control false alarms 4.8%.
   - H5, H − E at 60 min, home: +5 m (−13 to +22), inside ±150 m.
 - Per-sample files of commands 1, 4 and 6 are 79, 94 and 52 MB (GitHub warns above 50 MB, refuses above 100 MB); all test `per_sample.parquet` files are kept on disk only (author's decision, 1 Dec; ignored in `.gitignore`). All further analyses of V4 test data are post-freeze and exploratory.
+
+## 2026-12-01 (Tue), V4 documentation after the test pass
+- Added V4 to the methods (sources, regions, calendars, G/H features, deviation screening, decisions), results
+  (validation summary, test results, detection tables, findings), data card (final build, test access, the 23–24 Oct
+  gap), limitations, open questions, plan status and README. Added a post-test record to the protocol; the frozen text
+  is unchanged.
+- Added `scripts/v4_figure.py` and `results/v4/figures/v4_summary_test.png`, drawn only from the saved test-pass
+  summaries (post-test reporting; nothing refitted or recomputed). Descriptive comparisons outside the frozen checks
+  (for example the "best rule" column in the detection table) are labelled as such. `paper/preliminary_summary.md`
+  is left for the author to revise.
