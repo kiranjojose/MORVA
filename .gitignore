@@ -31,3 +31,6 @@ results/v3/runs/**/*.npz
 .DS_Store
 results/_synthetic/
 results/**/_synthetic/
+
+# V4 test per-sample files are kept local (author decision, 2026-12-01)
+results/v4/runs/*_test*/per_sample.parquet

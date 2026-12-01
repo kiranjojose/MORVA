@@ -404,4 +404,4 @@ All with `--confirm-test`. Run folders `results/v2/runs/20261021T2*`; tables in 
   - H3, E coverage (80% box 20/60 min, 90% box 20/60 min): home 80.4, 80.1, 90.1, 89.9%; Oslofjord (local calibration) 79.9, 79.6, 90.0, 89.3%; Skagen (local calibration) 79.7, 78.5, 89.6, 88.7%.
   - H4: all 18 model − rule detection gaps at 20 min have 95% CI lower bounds above 0 (smallest gap +20.8 points, turn_30 against cv_distance and speed); control false alarms 4.8%.
   - H5, H − E at 60 min, home: +5 m (−13 to +22), inside ±150 m.
-- Per-sample files of commands 1, 4 and 6 are 79, 94 and 52 MB (GitHub warns above 50 MB, refuses above 100 MB); all test `per_sample.parquet` files are kept on disk and not committed pending the author's decision. All further analyses of V4 test data are post-freeze and exploratory.
+- Per-sample files of commands 1, 4 and 6 are 79, 94 and 52 MB (GitHub warns above 50 MB, refuses above 100 MB); all test `per_sample.parquet` files are kept on disk only (author's decision, 1 Dec; ignored in `.gitignore`). All further analyses of V4 test data are post-freeze and exploratory.
